@@ -1,4 +1,4 @@
-/* About */
+/* ABOUT ME */
 
 #about {
     isolation: isolate;
@@ -9,160 +9,146 @@
     position: relative;
     width: 100%;
     max-width: 900px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
+
     text-align: center;
 }
 
+
+/* PROFILE PHOTOGRAPH */
+
 .profile-orbit {
     position: relative;
+
     width: 230px;
     height: 230px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     margin: 0 auto 32px;
 }
 
 .profile-photo {
     display: block;
+
     width: 190px;
     height: 190px;
+
     object-fit: cover;
     object-position: center 35%;
+
     border-radius: 50%;
     border: 2px solid var(--accent);
-    box-shadow: 0 0 20px rgba(130, 182, 244, 0.2), 0 0 60px rgba(31, 78, 123, 0.3);
-    margin: 0;
+
+    box-shadow:
+        0 0 20px rgba(130, 182, 244, 0.2),
+        0 0 60px rgba(31, 78, 123, 0.3);
 }
 
 .orbit-ring {
     position: absolute;
     inset: 0;
+
     border: 1px dashed rgba(130, 182, 244, 0.4);
     border-radius: 50%;
+
     pointer-events: none;
 }
 
 .orbit-dot {
     position: absolute;
+
     top: 22px;
     right: 41px;
+
     width: 7px;
     height: 7px;
+
     background: var(--accent);
     border-radius: 50%;
+
     box-shadow: 0 0 12px var(--accent);
+
     pointer-events: none;
 }
 
-.about-divider {
-    width: 40px;
-    height: 2px;
-    background: var(--accent);
-    margin: 0 auto 36px;
-    box-shadow: 0 0 12px rgba(130, 182, 244, 0.3);
-}
+
+/* BIOGRAPHY */
 
 .about-description {
     width: 100%;
     max-width: 800px;
+
     padding: 36px 40px;
-    margin: 0 auto 24px;
+    margin: 24px auto 0;
+
     background: rgba(16, 27, 48, 0.45);
-    border: 1px solid rgba(130, 182, 244, 0.2);
+    border: 1px solid var(--border);
     border-radius: 14px;
+
     backdrop-filter: blur(8px);
+
     text-align: left;
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
 }
 
-.bio-block {
-    padding-bottom: 26px;
-    margin-bottom: 26px;
-    border-bottom: 1px solid var(--border);
-}
-
-.bio-block:last-child {
-    padding-bottom: 0;
-    margin-bottom: 0;
-    border-bottom: none;
-}
-
-.bio-label {
-    display: block;
-    margin-bottom: 14px;
-    color: var(--accent);
-    font-family: var(--font-heading);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-}
-
-.bio-block h3 {
+.about-description h3 {
     font-size: 1.6rem;
     font-weight: 600;
-    margin-bottom: 14px;
+    margin-bottom: 20px;
 }
 
-.bio-block p {
+.about-description p {
     font-size: 0.95rem;
     line-height: 1.85;
-    margin-bottom: 0;
+    color: var(--text-secondary);
+
+    margin-bottom: 20px;
 }
 
-.bio-block .project-tags {
-    margin-top: 20px;
-    margin-bottom: 0;
-}
+
+/* ACADEMIC INFORMATION */
 
 #about .quick-facts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    width: 100%;
-    max-width: 800px;
+    gap: 20px;
+
+    margin: 28px 0 0;
+    padding-top: 26px;
+
+    border-top: 1px solid var(--border);
 }
 
 #about .fact {
-    padding: 24px 16px;
-    background: rgba(16, 27, 48, 0.45);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--border);
-    border-radius: 10px;
+    padding: 0;
     text-align: center;
-    transition: border-color 0.3s ease, background 0.3s ease;
 }
 
-#about .fact:hover {
-    border-color: rgba(130, 182, 244, 0.5);
-    background: rgba(16, 27, 48, 0.9);
+#about .fact dt {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
 }
 
-.fact-icon {
-    display: block;
-    width: 26px;
-    height: 26px;
-    margin: 0 auto 14px;
-    color: var(--accent);
-}
-
-#about .fact span {
-    display: block;
-    color: var(--accent);
-    font-size: 0.65rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    margin-bottom: 10px;
-}
-
-#about .fact h3 {
+#about .fact dd {
+    font-family: var(--font-heading);
     font-size: 1rem;
     font-weight: 500;
+    color: var(--text-primary);
+
+    margin: 0;
 }
 
+
+/* RESPONSIVE */
+
 @media (max-width: 768px) {
+
     .profile-orbit {
         width: 190px;
         height: 190px;
@@ -179,52 +165,34 @@
     }
 
     .about-description {
-        padding: 24px;
+        padding: 26px;
     }
 
-    .bio-block h3 {
+    .about-description h3 {
         font-size: 1.4rem;
     }
 
-    .bio-block p {
+    .about-description p {
         font-size: 0.9rem;
     }
 
-    .bio-label {
-        font-size: 0.65rem;
-    }
-
-    #about .fact {
-        padding: 16px 8px;
-    }
-
-    #about .fact h3 {
+    #about .fact dd {
         font-size: 0.85rem;
     }
-
-    #about .fact span {
-        font-size: 0.6rem;
-        letter-spacing: 0.05em;
-    }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 480px) {
+
     #about .quick-facts {
         grid-template-columns: 1fr;
-        max-width: 400px;
+        gap: 20px;
     }
 
     #about .fact {
-        padding: 20px;
+        text-align: left;
     }
 
-    #about .fact h3 {
+    #about .fact dd {
         font-size: 1rem;
     }
-}
-
-/* REPLACED BY GLOBAL ORBITAL DIVIDER */
-
-.about-divider {
-    display: none;
 }

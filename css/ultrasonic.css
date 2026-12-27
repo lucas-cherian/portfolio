@@ -1,28 +1,31 @@
+
+/* ULTRASONIC RANGE FINDER */
+
 /* PROJECT INTRODUCTION */
 
 .ultrasonic-tags {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 10px;
-    margin-top: 28px;
+    gap: 8px 20px;
+    margin-top: 24px;
 }
 
 .ultrasonic-tags span {
-    padding: 6px 14px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--glass);
-    color: var(--accent);
     font-size: 0.8rem;
+    color: var(--text-secondary);
 }
 
 .ultrasonic-specs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    max-width: 750px;
-    margin: 48px auto 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    max-width: 780px;
+    margin: 44px auto 0;
+    padding: 20px 0;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }
 
 .spec-card {
@@ -30,49 +33,70 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 28px 16px;
-    background: var(--glass);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+    gap: 10px;
+
+    padding: 16px;
+    text-align: center;
+}
+
+.spec-card + .spec-card {
+    border-left: 1px solid var(--border);
 }
 
 .spec-card strong {
     font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
     font-weight: 600;
-    color: var(--accent);
+    color: var(--text-primary);
 }
 
 .spec-card span {
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
     color: var(--text-secondary);
 }
 
-/* PROJECT SECTIONS */
+
+/* SECTION LAYOUT */
 
 .ultrasonic-section {
-    padding: 65px 0;
+    padding: var(--project-section-spacing) 0;
     border-top: 1px solid var(--border);
     scroll-margin-top: 120px;
 }
 
 .ultrasonic-section h2 {
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
+}
+
+.ultrasonic-section h3 {
+    margin-bottom: 14px;
 }
 
 .ultrasonic-subtitle {
-    max-width: 650px;
-    margin: 0 auto 40px;
-    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto 36px;
     text-align: center;
-    font-size: 0.95rem;
-    line-height: 1.8;
 }
+
+
+/* SHARED PANELS */
+
+.objectives-panel,
+.architecture-panel,
+.subsystem-detail,
+.result-card {
+    background: var(--project-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--project-radius);
+}
+
+.objectives-panel,
+.subsystem-detail,
+.result-card {
+    padding: var(--project-panel-padding);
+}
+
 
 /* PROJECT OVERVIEW */
 
@@ -80,72 +104,58 @@
     display: grid;
     grid-template-columns: 1.1fr 1fr;
     align-items: start;
-    gap: 55px;
-    margin-top: 45px;
+
+    gap: var(--project-content-gap);
+    margin-top: 40px;
 }
 
-.overview-description h3,
-.objectives-panel h3 {
-    font-size: 1.3rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-}
-
-.overview-description p {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.9;
-    margin-bottom: 18px;
-}
-
-.objectives-panel {
-    padding: 28px;
-    background: var(--glass);
-    border: 1px solid var(--border);
-    border-radius: 12px;
+.overview-description p + p {
+    margin-top: 18px;
 }
 
 .objective {
     display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 14px 0;
-    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
 }
 
 .objective:last-child {
-    border-bottom: none;
-    padding-bottom: 0;
+    margin-bottom: 0;
 }
 
 .objective span {
+    display: none;
+}
+
+.objective::before {
+    content: "•";
     flex-shrink: 0;
-    color: var(--accent);
-    font-family: var(--font-heading);
-    font-size: 0.8rem;
+    color: var(--text-secondary);
 }
 
 .objective p {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
+    font-size: var(--project-body-size);
+    line-height: var(--project-body-leading);
 }
+
 
 /* ARCHITECTURE PANEL */
 
 .architecture-panel {
+    min-width: 0;
     overflow: hidden;
-    background: rgba(8, 16, 29, 0.85);
-    border: 1px solid var(--border);
-    border-radius: 14px;
 }
 
 .diagram-toolbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
+
     padding: 16px 22px;
     border-bottom: 1px solid var(--border);
+
     font-size: 0.8rem;
     color: var(--text-secondary);
 }
@@ -154,21 +164,19 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    color: var(--accent);
+
     font-size: 0.75rem;
+    color: var(--accent);
 }
 
 .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
+    display: none;
 }
 
 .diagram-scroll {
     overflow-x: auto;
     padding: 12px;
+
     scrollbar-color: var(--accent) var(--space);
     scrollbar-width: thin;
 }
@@ -176,16 +184,14 @@
 #system-diagram {
     display: block;
     width: 100%;
-    min-width: 850px;
+    min-width: 760px;
     height: auto;
+
     font-family: var(--font-heading);
 }
 
-.diagram-label {
-    fill: var(--text-secondary);
-    font-size: 12px;
-    letter-spacing: 2px;
-}
+
+/* CIRCUIT DIAGRAM COMPONENTS */
 
 .diagram-node {
     cursor: pointer;
@@ -196,14 +202,23 @@
     fill: #101b30;
     stroke: #405a7b;
     stroke-width: 1.2;
-    transition: fill 0.25s ease, stroke 0.25s ease;
+
+    transition:
+        fill 0.25s ease,
+        stroke 0.25s ease;
 }
 
 .diagram-node text {
     fill: var(--text-primary);
-    font-size: 14px;
+    font-size: 11px;
+    font-weight: 500;
     text-anchor: middle;
     pointer-events: none;
+}
+
+.diagram-node .component-label {
+    fill: var(--text-secondary);
+    font-size: 11px;
 }
 
 .diagram-node:hover rect,
@@ -214,556 +229,15 @@
 }
 
 .diagram-node.active rect {
-    filter: drop-shadow(0 0 6px rgba(130, 182, 244, 0.25));
+    filter: drop-shadow(
+        0 0 6px rgba(130, 182, 244, 0.25)
+    );
 }
 
 .diagram-node.dimmed {
-    opacity: 0.38;
-}
-
-.diagram-wires path {
-    fill: none;
-    stroke: #82b6f4;
-    stroke-width: 1.5;
-    stroke-linejoin: round;
-    marker-end: url(#signal-arrow);
-    opacity: 0.45;
-    transition: opacity 0.25s ease;
-}
-
-.diagram-wires path.active {
-    opacity: 1;
-    stroke-width: 2;
-}
-
-.diagram-wires path.dimmed {
-    opacity: 0.15;
-}
-
-.diagram-wires .reset-wire {
-    stroke-dasharray: 5 5;
-}
-
-.acoustic-path path {
-    fill: none;
-    stroke: var(--accent);
-    stroke-width: 1.4;
-    stroke-dasharray: 6 6;
-    marker-end: url(#signal-arrow);
-    opacity: 0.65;
-}
-
-.acoustic-path rect {
-    fill: rgba(130, 182, 244, 0.05);
-    stroke: #405a7b;
-    stroke-dasharray: 4 4;
-}
-
-.acoustic-path text {
-    fill: var(--text-secondary);
-    font-size: 12px;
-    text-anchor: middle;
-}
-
-.wire-labels text {
-    fill: var(--text-secondary);
-    font-size: 11px;
-}
-
-.diagram-footer {
-    padding: 12px 22px;
-    border-top: 1px solid var(--border);
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-}
-
-/* SUBSYSTEM SELECTOR */
-
-.subsystem-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-top: 24px;
-}
-
-.subsystem-tab {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 18px 10px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--glass);
-    color: var(--text-secondary);
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    cursor: pointer;
-    transition: background 0.25s ease,
-        border-color 0.25s ease,
-        color 0.25s ease;
-}
-
-.subsystem-tab span {
-    font-size: 0.7rem;
-    color: var(--accent);
-}
-
-.subsystem-tab:hover,
-.subsystem-tab.active {
-    border-color: var(--accent);
-    background: rgba(130, 182, 244, 0.1);
-    color: var(--text-primary);
-}
-
-.subsystem-detail {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 35px;
-    padding: 30px;
-    margin-top: 16px;
-    background: var(--glass);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.subsystem-description h3 {
-    color: var(--text-primary);
-    font-size: 1.35rem;
-    margin-bottom: 16px;
-}
-
-.subsystem-description p {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.85;
-}
-
-.subsystem-components {
-    border-left: 1px solid var(--border);
-    padding-left: 30px;
-}
-
-.subsystem-components h4 {
-    font-size: 0.9rem;
-    margin-bottom: 14px;
-}
-
-#component-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.component-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-}
-
-.component-item::before {
-    content: "";
-    flex-shrink: 0;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent);
-}
-
-/* IMPLEMENTATION GALLERY */
-
-.implementation-gallery {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    grid-template-rows: repeat(2, 220px);
-    gap: 16px;
-}
-
-.gallery-item {
-    position: relative;
-    display: block;
-    overflow: hidden;
-    width: 100%;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: #0b1424;
-    color: var(--text-primary);
-    font-family: var(--font-body);
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 0.25s ease;
-}
-
-.gallery-item:disabled {
-    cursor: default;
-}
-
-.gallery-item:not(:disabled):hover {
-    border-color: var(--accent);
-}
-
-.gallery-featured {
-    grid-row: span 2;
-}
-
-.gallery-placeholder {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 20px;
-    text-align: center;
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(130, 182, 244, 0.07),
-            transparent 70%
-        );
-}
-
-.gallery-placeholder > span {
-    font-family: var(--font-heading);
-    font-size: 2.4rem;
-    color: rgba(130, 182, 244, 0.25);
-}
-
-.gallery-placeholder strong {
-    font-family: var(--font-heading);
-    font-size: 1rem;
-    font-weight: 500;
-}
-
-.gallery-placeholder small {
-    color: var(--text-secondary);
-    font-size: 0.75rem;
-    opacity: 0.6;
-}
-
-.gallery-item img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.gallery-item:not(:disabled):hover img {
-    transform: scale(1.035);
-}
-
-.gallery-item.has-image .gallery-placeholder {
-    display: none;
-}
-
-.gallery-caption {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 16px;
-    background: linear-gradient(
-        transparent,
-        rgba(5, 8, 16, 0.95)
-    );
-    font-size: 0.8rem;
-}
-
-.gallery-caption span {
-    color: var(--accent);
-    font-size: 1.2rem;
-}
-
-.gallery-item:disabled .gallery-caption span {
-    display: none;
-}
-
-/* TESTING AND RESULTS */
-
-.results-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.result-card {
-    padding: 26px;
-    background: var(--glass);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.result-card h3 {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.result-card strong {
-    display: block;
-    margin: 12px 0;
-    font-family: var(--font-heading);
-    font-size: 2.4rem;
-    font-weight: 600;
-    color: var(--accent);
-}
-
-.result-card p {
-    color: var(--text-secondary);
-    font-size: 0.85rem;
-    line-height: 1.7;
-}
-
-.results-note {
-    margin-top: 20px;
-    color: var(--text-secondary);
-    font-size: 0.8rem;
-    text-align: center;
-}
-
-/* KEY TAKEAWAYS */
-
-.takeaway-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-top: 40px;
-}
-
-.takeaway-card {
-    padding: 26px;
-    border-top: 2px solid var(--accent);
-    background: var(--glass);
-    border-radius: 0 0 10px 10px;
-}
-
-.takeaway-number {
-    display: block;
-    margin-bottom: 20px;
-    font-family: var(--font-heading);
-    font-size: 1.8rem;
-    color: var(--accent);
     opacity: 0.55;
 }
 
-.takeaway-card h3 {
-    font-size: 1.1rem;
-    line-height: 1.4;
-    margin-bottom: 14px;
-}
-
-.takeaway-card p {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.8;
-}
-
-/* PROJECT FOOTER */
-
-.ultrasonic-footer {
-    padding: 20px 0 40px;
-    text-align: center;
-}
-
-.project-return-button {
-    display: inline-block;
-    padding: 12px 24px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--accent);
-    font-size: 0.9rem;
-    transition: background 0.25s ease,
-        border-color 0.25s ease;
-}
-
-.project-return-button:hover {
-    background: var(--glass);
-    border-color: var(--accent);
-}
-
-/* IMAGE LIGHTBOX */
-
-#ultrasonic-lightbox {
-    position: fixed;
-    inset: 0;
-    margin: auto;
-    width: min(90vw, 1100px);
-    max-height: 90vh;
-    padding: 45px 20px 20px;
-    overflow: auto;
-    background: #0b1424;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    color: var(--text-primary);
-}
-
-#ultrasonic-lightbox::backdrop {
-    background: rgba(0, 0, 0, 0.85);
-    backdrop-filter: blur(8px);
-}
-
-#lightbox-close {
-    position: absolute;
-    top: 5px;
-    right: 15px;
-    padding: 0 8px;
-    background: transparent;
-    border: none;
-    color: var(--text-primary);
-    font-size: 2rem;
-    cursor: pointer;
-}
-
-#lightbox-image {
-    display: block;
-    max-width: 100%;
-    max-height: 72vh;
-    margin: auto;
-    object-fit: contain;
-    border-radius: 6px;
-}
-
-#lightbox-caption {
-    margin-top: 16px;
-    color: var(--text-secondary);
-    text-align: center;
-    font-size: 0.9rem;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 900px) {
-
-    .overview-grid {
-        gap: 28px;
-    }
-
-    .subsystem-tabs {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .takeaway-grid {
-        gap: 12px;
-    }
-
-    .takeaway-card {
-        padding: 20px;
-    }
-}
-
-@media (max-width: 768px) {
-
-    .ultrasonic-section {
-        padding: 45px 0;
-    }
-
-    .overview-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        margin-top: 28px;
-    }
-
-    .subsystem-detail {
-        grid-template-columns: 1fr;
-        gap: 24px;
-        padding: 22px;
-    }
-
-    .subsystem-components {
-        border-left: none;
-        border-top: 1px solid var(--border);
-        padding: 20px 0 0;
-    }
-
-    .implementation-gallery {
-        grid-template-columns: repeat(2, 1fr);
-        grid-template-rows: 320px 220px;
-    }
-
-    .gallery-featured {
-        grid-column: span 2;
-        grid-row: span 1;
-    }
-
-    .takeaway-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 600px) {
-
-    .ultrasonic-specs {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        margin-top: 32px;
-    }
-
-    .spec-card {
-        padding: 20px 16px;
-    }
-
-    .ultrasonic-tags {
-        gap: 8px;
-    }
-
-    .results-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .implementation-gallery {
-        grid-template-columns: 1fr;
-        grid-template-rows: 280px 220px 220px;
-    }
-
-    .gallery-featured {
-        grid-column: span 1;
-    }
-
-    .diagram-toolbar {
-        padding: 14px;
-        font-size: 0.7rem;
-    }
-
-    .diagram-footer {
-        padding: 12px 14px;
-    }
-
-    .subsystem-tab {
-        font-size: 0.75rem;
-        padding: 14px 8px;
-    }
-
-    .objectives-panel {
-        padding: 22px;
-    }
-}
-
-/* ORIGINAL CIRCUIT DIAGRAM STYLING */
-
-#system-diagram {
-    min-width: 760px;
-}
-
-/* COMPONENT TEXT */
-
-.diagram-node text {
-    font-size: 10px;
-    font-weight: 500;
-}
-
-.diagram-node .component-label {
-    font-size: 10px;
-    fill: var(--text-secondary);
-}
 
 /* ELECTRONIC COMPONENT SYMBOLS */
 
@@ -792,8 +266,6 @@
     );
 }
 
-/* INTERNAL COMPONENT DETAILS */
-
 .symbol-detail {
     fill: none;
     stroke: #8195ae;
@@ -803,6 +275,7 @@
 .diagram-node.active .symbol-detail {
     stroke: var(--accent);
 }
+
 
 /* SEVEN-SEGMENT DISPLAY SYMBOLS */
 
@@ -826,34 +299,162 @@
     );
 }
 
+
 /* SIGNAL CONNECTIONS */
 
 .diagram-wires path {
+    fill: none;
+    stroke: #82b6f4;
     stroke-width: 1.3;
+    stroke-linejoin: round;
+    marker-end: url(#signal-arrow);
+    opacity: 0.45;
+
+    transition:
+        opacity 0.25s ease,
+        stroke-width 0.25s ease;
 }
 
 .diagram-wires path.active {
+    opacity: 1;
     stroke-width: 1.8;
 }
 
-/* RESET LINE MATCHES ORIGINAL DIAGRAM */
+.diagram-wires path.dimmed {
+    opacity: 0.25;
+}
 
 .diagram-wires .reset-wire {
     stroke-dasharray: none;
 }
 
 .wire-labels text {
-    font-size: 10px;
+    fill: var(--text-secondary);
+    font-size: 11px;
 }
 
-/* INTERACTIVE ARCHITECTURE DASHBOARD */
+.diagram-footer {
+    padding: 12px 22px;
+    border-top: 1px solid var(--border);
+
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+
+/* SUBSYSTEM SELECTOR */
+
+.subsystem-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    margin: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.subsystem-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 18px 12px;
+
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.subsystem-tab span {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.subsystem-tab:hover {
+    background: var(--project-panel-hover);
+}
+
+.subsystem-tab.active {
+    background: var(--project-panel-hover);
+    border-bottom-color: var(--accent);
+    color: var(--accent);
+}
+
+.subsystem-tab.active span {
+    color: var(--accent);
+}
+
+
+/* SUBSYSTEM INFORMATION */
+
+.subsystem-detail {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--project-content-gap);
+}
+
+.subsystem-description h3 {
+    margin-bottom: 14px;
+}
+
+.subsystem-components {
+    padding-left: 30px;
+    border-left: 1px solid var(--border);
+}
+
+.subsystem-components h4 {
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#component-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.component-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.component-item::before {
+    content: "•";
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+
+/* DESKTOP ARCHITECTURE LAYOUT */
 
 @media (min-width: 1000px) {
-
     #architecture {
         display: grid;
-        grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr);
-        gap: 20px;
+        grid-template-columns:
+            minmax(0, 2.3fr)
+            minmax(0, 1fr);
+
+        gap: 24px;
         align-items: stretch;
     }
 
@@ -867,20 +468,11 @@
         margin-bottom: 10px;
     }
 
-    /* SUBSYSTEM BUTTONS */
-
     .subsystem-tabs {
         grid-column: 1 / -1;
         grid-row: 3;
-        grid-template-columns: repeat(4, 1fr);
         margin: 0;
     }
-
-    .subsystem-tab {
-        padding: 14px 10px;
-    }
-
-    /* DIAGRAM */
 
     .architecture-panel {
         grid-column: 1;
@@ -888,8 +480,6 @@
 
         display: flex;
         flex-direction: column;
-
-        min-width: 0;
     }
 
     .diagram-scroll {
@@ -902,18 +492,13 @@
     }
 
     #system-diagram {
-        width: 100%;
         min-width: 0;
-        height: auto;
-        max-height: none;
     }
 
     .diagram-toolbar,
     .diagram-footer {
-        padding: 10px 16px;
+        padding: 12px 16px;
     }
-
-    /* SUBSYSTEM INFORMATION */
 
     .subsystem-detail {
         grid-column: 2;
@@ -924,13 +509,11 @@
         justify-content: center;
 
         gap: 24px;
-        margin: 0;
         padding: 24px;
     }
 
     .subsystem-description h3 {
         font-size: 1.2rem;
-        margin-bottom: 14px;
     }
 
     .subsystem-description p {
@@ -939,68 +522,419 @@
     }
 
     .subsystem-components {
+        padding: 20px 0 0;
         border-left: none;
         border-top: 1px solid var(--border);
-
-        padding: 20px 0 0;
-    }
-
-    #component-list {
-        gap: 10px;
     }
 }
 
-/* DIAGRAM READABILITY */
 
-.diagram-node text {
-    font-size: 11px;
-}
-
-.diagram-node .component-label {
-    font-size: 11px;
-}
-
-.wire-labels text {
-    font-size: 11px;
-}
-
-.diagram-node.dimmed {
-    opacity: 0.55;
-}
-
-.diagram-wires path.dimmed {
-    opacity: 0.25;
-}
-
-/* SINGLE IMAGE GALLERY */
+/* PHYSICAL IMPLEMENTATION */
 
 .implementation-gallery.single-image {
-    display: block;
-    max-width: 850px;
+    max-width: 900px;
     margin: 0 auto;
 }
 
-.single-image .gallery-item {
+.gallery-item {
+    position: relative;
+    display: block;
+
+    width: 100%;
     aspect-ratio: 16 / 9;
+    padding: 0;
+
+    overflow: hidden;
+    background: var(--project-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--project-radius);
+
+    color: var(--text-primary);
+    font: inherit;
+    text-align: left;
+
+    cursor: zoom-in;
+    transition: border-color 0.25s ease;
 }
 
-.single-image .gallery-item.has-image {
+.gallery-item:disabled {
+    cursor: default;
+}
+
+.gallery-item:not(:disabled):hover {
+    border-color: var(--accent);
+}
+
+.gallery-placeholder {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 20px;
+    text-align: center;
+}
+
+.gallery-placeholder strong {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.gallery-placeholder small {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.gallery-item.has-image {
     aspect-ratio: auto;
 }
 
-.single-image .gallery-item img {
+.gallery-item.has-image .gallery-placeholder {
+    display: none;
+}
+
+.gallery-item img {
+    display: block;
     width: 100%;
     height: auto;
     max-height: 550px;
+
+    background: #0a1321;
     object-fit: contain;
 }
 
-.single-image .gallery-caption {
+.gallery-caption {
     position: relative;
-    background: #101b30;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 18px;
     border-top: 1px solid var(--border);
+
+    font-size: 0.82rem;
+    color: var(--text-secondary);
 }
 
-.single-image .gallery-item:not(:disabled):hover img {
-    transform: none;
+.gallery-caption span {
+    font-size: 1.2rem;
+    color: var(--accent);
+}
+
+.gallery-item:disabled .gallery-caption span {
+    display: none;
+}
+
+
+/* TESTING AND RESULTS */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    max-width: 900px;
+    margin: 0 auto;
+    gap: 24px;
+}
+
+.result-card {
+    text-align: center;
+}
+
+.result-card h3 {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.result-card strong {
+    display: block;
+    margin: 18px 0;
+
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+
+    color: var(--accent);
+}
+
+.result-card p {
+    font-size: 0.85rem;
+    line-height: 1.7;
+}
+
+
+/* KEY TAKEAWAYS */
+
+.takeaway-grid {
+    display: flex;
+    flex-direction: column;
+
+    max-width: 900px;
+    margin: 32px auto 0;
+    padding: 12px var(--project-panel-padding);
+
+    background: var(--project-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--project-radius);
+}
+
+.takeaway-card {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.takeaway-card:last-child {
+    border-bottom: none;
+}
+
+.takeaway-number {
+    display: none;
+}
+
+.takeaway-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+
+/* PROJECT FOOTER */
+
+.ultrasonic-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 10px 0 40px;
+    text-align: center;
+}
+
+.ultrasonic-footer .orbital-divider {
+    margin: 0 auto 10px;
+}
+
+.project-return-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 24px;
+
+    background: var(--project-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-decoration: none;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.project-return-button:hover {
+    background: var(--project-panel-hover);
+    border-color: var(--accent);
+}
+
+
+/* IMAGE LIGHTBOX */
+
+#ultrasonic-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: min(1200px, 92vw);
+    max-height: 92vh;
+
+    margin: auto;
+    padding: 44px 20px 20px;
+    overflow: auto;
+
+    background: var(--space);
+    border: 1px solid var(--border);
+    border-radius: var(--project-radius);
+
+    color: var(--text-primary);
+}
+
+#ultrasonic-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+#lightbox-close {
+    position: absolute;
+    top: 6px;
+    right: 14px;
+
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+
+    color: var(--text-primary);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+#lightbox-close:hover {
+    background: var(--project-panel-hover);
+    color: var(--accent);
+}
+
+#lightbox-image {
+    display: block;
+    width: 100%;
+    max-height: 76vh;
+
+    margin: auto;
+    object-fit: contain;
+}
+
+#lightbox-caption {
+    margin-top: 14px;
+
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+
+/* ACCESSIBILITY */
+
+.subsystem-tab:focus-visible,
+.gallery-item:focus-visible,
+.project-return-button:focus-visible,
+#lightbox-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.subsystem-tab:focus-visible {
+    outline-offset: -4px;
+}
+
+
+/* TABLET LAYOUT */
+
+@media (max-width: 999px) {
+    #architecture {
+        display: flex;
+        flex-direction: column;
+    }
+
+    #architecture > h2 {
+        order: 0;
+    }
+
+    #architecture > .ultrasonic-subtitle {
+        order: 1;
+    }
+
+    .subsystem-tabs {
+        order: 2;
+        margin-top: 0;
+    }
+
+    .architecture-panel {
+        order: 3;
+    }
+
+    .subsystem-detail {
+        order: 4;
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subsystem-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .subsystem-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .subsystem-components {
+        padding: 20px 0 0;
+        border-left: none;
+        border-top: 1px solid var(--border);
+    }
+}
+
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+    .spec-card {
+        padding: 12px 8px;
+    }
+
+    .spec-card strong {
+        font-size: 1.25rem;
+    }
+
+    .spec-card span {
+        font-size: 0.68rem;
+    }
+
+    .subsystem-tab {
+        padding: 14px 8px;
+        font-size: 0.75rem;
+    }
+
+    .diagram-toolbar {
+        padding: 14px;
+        font-size: 0.7rem;
+    }
+
+    .diagram-footer {
+        padding: 12px 14px;
+    }
+
+    .results-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    #ultrasonic-lightbox {
+        padding: 42px 10px 16px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .diagram-node,
+    .diagram-node rect,
+    .diagram-node .component-symbol,
+    .diagram-wires path,
+    .segment-symbol,
+    .subsystem-tab,
+    .gallery-item,
+    .project-return-button {
+        transition: none;
+    }
 }

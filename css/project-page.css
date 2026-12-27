@@ -2,49 +2,114 @@
 @import "./navigation.css";
 @import "./background.css";
 
-/* PROJECT PAGE FOUNDATION */
+/* SHARED PROJECT DESIGN SYSTEM */
 
 .project-page {
+    --project-panel: rgba(16, 27, 48, 0.4);
+    --project-panel-hover: rgba(130, 182, 244, 0.05);
+    --project-radius: 10px;
+    --project-panel-padding: 32px;
+
+    --project-heading-size: clamp(2rem, 4.5vw, 3.5rem);
+    --project-subheading-size: 1.25rem;
+    --project-body-size: 0.95rem;
+    --project-body-leading: 1.85;
+
+    --project-section-spacing: 80px;
+    --project-content-gap: 32px;
+
     min-height: 100vh;
     background: var(--space);
     color: var(--text-primary);
 }
+
 
 /* MAIN CONTENT */
 
 .project-main {
     width: 100%;
     max-width: 1200px;
-
     margin: 0 auto;
     padding: 150px 5% 80px;
 }
 
+
+/* TYPOGRAPHY */
+
+.project-main h1,
+.project-main h2,
+.project-main h3 {
+    font-family: var(--font-heading);
+    letter-spacing: normal;
+}
+
+.project-main h2 {
+    font-size: var(--project-heading-size);
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+}
+
+.project-main h3 {
+    font-size: var(--project-subheading-size);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.project-main p {
+    font-size: var(--project-body-size);
+    line-height: var(--project-body-leading);
+    color: var(--text-secondary);
+}
+
+
 /* PROJECT INTRODUCTION */
 
 .project-hero {
-    padding: 60px 0;
+    padding: 60px 0 80px;
     text-align: center;
 }
 
 .project-hero h1 {
     font-size: clamp(2.25rem, 5vw, 4rem);
-    font-weight: 700;
-
+    font-weight: 600;
     line-height: 1.15;
-    letter-spacing: -0.035em;
-
     text-wrap: balance;
 }
 
 .project-hero p {
     max-width: 700px;
     margin: 0 auto;
-
-    color: var(--text-secondary);
-    font-size: 1rem;
-    line-height: 1.8;
 }
+
+
+/* SHARED SECTION LAYOUT */
+
+.project-section {
+    padding: var(--project-section-spacing) 0;
+    border-top: 1px solid var(--border);
+}
+
+.project-section h2 {
+    margin-bottom: 28px;
+}
+
+.project-subtitle {
+    max-width: 700px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+
+/* SHARED INFORMATION PANELS */
+
+.project-panel {
+    padding: var(--project-panel-padding);
+    background: var(--project-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--project-radius);
+}
+
 
 /* ORBITAL DIVIDER */
 
@@ -60,10 +125,8 @@
 .orbital-divider::before,
 .orbital-divider::after {
     content: "";
-
     flex: 1;
     height: 1px;
-
     background: rgba(130, 182, 244, 0.35);
 }
 
@@ -80,15 +143,14 @@
 
 .orbital-divider span::after {
     content: "";
-
     width: 7px;
     height: 7px;
-
     background: var(--accent);
     border-radius: 50%;
 }
 
-/* SHARED PROJECT NAVIGATION */
+
+/* PROJECT NAVIGATION */
 
 .project-page .navigation {
     gap: 24px;
@@ -98,7 +160,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
 
     padding-left: 20px;
@@ -119,16 +180,23 @@
     font-size: 0.72rem;
 }
 
-/* RESPONSIVE */
+
+/* RESPONSIVE LAYOUT */
 
 @media (max-width: 768px) {
+    .project-page {
+        --project-section-spacing: 50px;
+        --project-panel-padding: 22px;
+        --project-content-gap: 24px;
+        --project-body-size: 0.9rem;
+    }
 
     .project-main {
         padding: 110px 6% 60px;
     }
 
     .project-hero {
-        padding: 40px 0;
+        padding: 40px 0 50px;
     }
 
     .project-page .navigation {
@@ -147,12 +215,17 @@
 }
 
 @media (max-width: 480px) {
-
     .project-hero h1 {
         font-size: 2.25rem;
     }
 
     .orbital-divider {
         margin: 18px auto 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-nav-return {
+        transition: none;
     }
 }

@@ -1,66 +1,76 @@
-/* Experience */
+
+/* EXPERIENCE & LEADERSHIP */
 
 .experience-timeline {
+    --timeline-indent: 40px;
+    --timeline-axis: 10px;
+
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 20px;
+
     width: 100%;
     max-width: 950px;
-    padding-left: 40px;
+    padding-left: var(--timeline-indent);
+
     text-align: left;
 }
+
+/* TIMELINE */
 
 .experience-timeline::before {
     content: "";
     position: absolute;
+
     top: 0;
     bottom: 0;
-    left: 10px;
+    left: var(--timeline-axis);
+
     width: 1px;
-    background: linear-gradient( to bottom, transparent, var(--accent) 10%, var(--accent) 90%, transparent );
-    opacity: 0.4;
+    transform: translateX(-50%);
+
+    background: var(--accent);
+    opacity: 0.25;
 }
+
+/* EXPERIENCE CARDS */
 
 .experience-card {
     position: relative;
-    background: var(--glass);
-    backdrop-filter: blur(16px);
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(16, 27, 48, 0.4);
+    backdrop-filter: blur(8px);
+
     border: 1px solid var(--border);
-    border-radius: 12px;
-    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 10px;
+
+    overflow: visible;
+
+    transition:
+        border-color 0.35s ease,
+        background-color 0.35s ease;
 }
 
 .experience-card:hover,
 .experience-card[open] {
-    border-color: rgba(130, 182, 244, 0.5);
-    box-shadow: 0 0 25px rgba(130, 182, 244, 0.08);
+    border-color: rgba(130, 182, 244, 0.4);
+    background: rgba(16, 27, 48, 0.65);
 }
 
-.experience-card::before {
-    content: "";
-    position: absolute;
-    top: 44px;
-    left: -36px;
-    width: 10px;
-    height: 10px;
-    background: var(--space);
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-    transition: background 0.3s ease, box-shadow 0.3s ease;
-}
-
-.experience-card:hover::before,
-.experience-card[open]::before {
-    background: var(--accent);
-    box-shadow: 0 0 15px var(--accent);
-}
+/* EXPERIENCE HEADER */
 
 .experience-header {
+    position: relative;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
+
     gap: 24px;
-    padding: 26px;
+    padding: 24px;
+
     cursor: pointer;
     list-style: none;
 }
@@ -76,31 +86,61 @@
 .experience-header:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
-    border-radius: 12px;
+    border-radius: 10px;
 }
+
+/* TIMELINE MARKERS */
+
+.experience-header::before {
+    content: "";
+    position: absolute;
+
+    top: 50%;
+    left: calc(
+        var(--timeline-axis) -
+        var(--timeline-indent) - 1px
+    );
+
+    transform: translate(-50%, -50%);
+
+    width: 12px;
+    height: 12px;
+
+    box-sizing: border-box;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--space);
+
+    transition: background 0.3s ease;
+}
+
+.experience-card:hover .experience-header::before,
+.experience-card[open] .experience-header::before {
+    background: var(--accent);
+}
+
+/* ORGANIZATION LOGOS */
 
 .organization-logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 72px;
-    height: 72px;
+
+    width: 64px;
+    height: 64px;
     flex-shrink: 0;
-    background: rgba(130, 182, 244, 0.07);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    font-family: var(--font-heading);
-    font-size: 0.9rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    color: var(--accent);
 }
 
 .organization-logo img {
-    width: 80%;
-    height: 80%;
+    width: 100%;
+    height: 100%;
+
     object-fit: contain;
+    border-radius: 5px;
 }
+
+/* ROLE INFORMATION */
 
 .experience-heading {
     flex: 1;
@@ -109,11 +149,12 @@
 
 .experience-date {
     display: block;
+
     margin-bottom: 6px;
-    color: var(--accent);
+
+    color: var(--text-secondary);
     font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.04em;
+    font-weight: 400;
 }
 
 .experience-heading h3 {
@@ -124,26 +165,35 @@
 
 .experience-heading p {
     font-size: 0.85rem;
+    color: var(--text-secondary);
 }
+
+/* EXPAND CONTROL */
 
 .experience-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
+
     width: 32px;
     height: 32px;
     flex-shrink: 0;
+
     color: var(--accent);
     font-size: 1.6rem;
     font-weight: 400;
-    transition: transform 0.3s ease;
+
+    transition: transform 0.35s ease;
 }
 
 .experience-card[open] .experience-arrow {
     transform: rotate(45deg);
 }
 
+/* EXPANDED CONTENT */
+
 .experience-body {
+    min-height: 0;
     padding: 26px 32px 32px;
     border-top: 1px solid var(--border);
 }
@@ -163,7 +213,8 @@
 
 .experience-body ul {
     padding-left: 20px;
-    margin-bottom: 28px;
+    margin-bottom: 24px;
+
     color: var(--text-secondary);
     font-size: 0.9rem;
     line-height: 1.8;
@@ -175,26 +226,34 @@
 }
 
 .experience-body li::marker {
-    color: var(--accent);
+    color: var(--text-secondary);
 }
 
+/* SIMPLIFIED SKILL TAGS */
+
 .experience-body .project-tags {
+    gap: 6px 14px;
     margin-bottom: 0;
 }
 
+.experience-body .project-tags span {
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+/* MOBILE LAYOUT */
+
 @media (max-width: 768px) {
     .experience-timeline {
-        padding-left: 26px;
-        gap: 18px;
-    }
+        --timeline-indent: 26px;
+        --timeline-axis: 10px;
 
-    .experience-timeline::before {
-        left: 5px;
-    }
-
-    .experience-card::before {
-        left: -26px;
-        top: 32px;
+        gap: 16px;
     }
 
     .experience-header {
@@ -202,10 +261,14 @@
         gap: 14px;
     }
 
+    .experience-header::before {
+        width: 10px;
+        height: 10px;
+    }
+
     .organization-logo {
-        width: 48px;
-        height: 48px;
-        font-size: 0.7rem;
+        width: 44px;
+        height: 44px;
     }
 
     .experience-heading h3 {
@@ -217,7 +280,7 @@
     }
 
     .experience-date {
-        font-size: 0.65rem;
+        font-size: 0.7rem;
     }
 
     .experience-body {
@@ -229,118 +292,13 @@
         font-size: 1.3rem;
     }
 }
-/* SMOOTH EXPERIENCE TRANSITIONS */
-
-.experience-card {
-    overflow: visible;
-
-    transition:
-        border-color 0.35s ease,
-        background-color 0.35s ease,
-        box-shadow 0.35s ease;
-}
-
-.experience-arrow {
-    transition: transform 0.35s ease;
-}
-
-.experience-header {
-    cursor: pointer;
-}
 
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
     .experience-card,
-    .experience-arrow {
-        transition: none;
-    }
-}
-
-.experience-card {
-    display: flex;
-    flex-direction: column;
-}
-
-.experience-header {
-    flex-shrink: 0;
-}
-
-.experience-body {
-    min-height: 0;
-}
-/* TIMELINE ALIGNMENT FIX */
-
-.experience-timeline {
-    --timeline-indent: 40px;
-    --timeline-axis: 10px;
-
-    padding-left: var(--timeline-indent);
-}
-
-/* Vertical timeline */
-
-.experience-timeline::before {
-    left: var(--timeline-axis);
-    transform: translateX(-50%);
-}
-
-/* Remove the original orb */
-
-.experience-card::before {
-    display: none;
-}
-
-/* Position the orb relative to the header */
-
-.experience-header {
-    position: relative;
-}
-
-.experience-header::before {
-    content: "";
-
-    position: absolute;
-    top: 50%;
-    left: calc(
-        var(--timeline-axis) -
-        var(--timeline-indent) - 1px
-    );
-
-    transform: translate(-50%, -50%);
-
-    width: 18px;
-    height: 18px;
-
-    box-sizing: border-box;
-    border: 2px solid var(--accent);
-    border-radius: 50%;
-
-    background: var(--space);
-
-    transition:
-        background 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-/* Active orb highlight */
-
-.experience-card:hover .experience-header::before,
-.experience-card[open] .experience-header::before {
-    background: var(--accent);
-    box-shadow: 0 0 12px var(--accent);
-}
-
-/* Mobile alignment */
-
-@media (max-width: 768px) {
-    .experience-timeline {
-        --timeline-indent: 26px;
-        --timeline-axis: 10px;
-    }
-
+    .experience-arrow,
     .experience-header::before {
-        width: 14px;
-        height: 14px;
+        transition: none;
     }
 }

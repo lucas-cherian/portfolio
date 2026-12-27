@@ -1,13 +1,9 @@
-/* Contact — reserved for future styling. */
+
 /* CONTACT SECTION */
 
 #contact {
     isolation: isolate;
     overflow: hidden;
-}
-
-#contact .section-subtitle {
-    margin-bottom: 10px;
 }
 
 /* ORBITAL CONTAINER */
@@ -47,7 +43,7 @@
     opacity: 0.15;
 }
 
-/* CENTRAL COMMUNICATION HUB */
+/* CENTRAL HUB */
 
 .contact-hub {
     position: absolute;
@@ -60,10 +56,8 @@
     aspect-ratio: 1;
 
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
 
     border: 1px solid var(--accent);
     border-radius: 50%;
@@ -74,7 +68,7 @@
         #0b1525
     );
 
-    box-shadow: 0 0 40px rgba(130, 182, 244, 0.15);
+    box-shadow: 0 0 25px rgba(130, 182, 244, 0.1);
 }
 
 .contact-hub::before {
@@ -92,47 +86,9 @@
     font-family: var(--font-heading);
     font-size: clamp(1.8rem, 4vw, 3rem);
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: normal;
 
     color: var(--text-primary);
-}
-
-.contact-hub-status {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-
-    font-family: var(--font-heading);
-    font-size: 0.6rem;
-    letter-spacing: 0.15em;
-
-    color: var(--accent);
-}
-
-/* COMMUNICATION PULSE */
-
-.contact-pulse {
-    position: absolute;
-    inset: 0;
-
-    border: 1px solid var(--accent);
-    border-radius: 50%;
-
-    pointer-events: none;
-
-    animation: contact-pulse 4s ease-out infinite;
-}
-
-@keyframes contact-pulse {
-    0% {
-        transform: scale(1);
-        opacity: 0.5;
-    }
-
-    80%, 100% {
-        transform: scale(1.5);
-        opacity: 0;
-    }
 }
 
 /* CONTACT NODES */
@@ -163,8 +119,6 @@
 
     background: #10243b;
 
-    box-shadow: 0 0 20px rgba(130, 182, 244, 0.1);
-
     transition:
         transform 0.3s ease,
         background 0.3s ease,
@@ -185,8 +139,8 @@
     transform: translateX(-50%);
 
     font-family: var(--font-heading);
-    font-size: 0.75rem;
-    letter-spacing: 0.18em;
+    font-size: 0.85rem;
+    letter-spacing: normal;
     white-space: nowrap;
 
     color: var(--text-secondary);
@@ -220,40 +174,12 @@
     background: #1f4063;
     border-color: var(--accent);
 
-    box-shadow: 0 0 30px rgba(130, 182, 244, 0.35);
+    box-shadow: 0 0 15px rgba(130, 182, 244, 0.18);
 }
 
 .contact-node:hover .contact-node-label,
 .contact-node:focus-visible .contact-node-label {
     color: var(--accent);
-}
-
-/* COMMUNICATION STATUS */
-
-.contact-status {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    font-family: var(--font-heading);
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-
-    color: var(--text-secondary);
-}
-
-.contact-status-dot {
-    display: inline-block;
-
-    width: 6px;
-    height: 6px;
-    flex-shrink: 0;
-
-    border-radius: 50%;
-
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
 }
 
 /* MOBILE LAYOUT */
@@ -274,13 +200,8 @@
     }
 
     .contact-node-label {
-        font-size: 0.6rem;
-        letter-spacing: 0.1em;
+        font-size: 0.75rem;
         top: calc(100% + 8px);
-    }
-
-    .contact-hub {
-        gap: 4px;
     }
 
     .contact-hub::before {
@@ -290,26 +211,11 @@
     .contact-initials {
         font-size: 1.5rem;
     }
-
-    .contact-hub-status {
-        font-size: 0.45rem;
-        letter-spacing: 0.05em;
-    }
-
-    .contact-status {
-        font-size: 0.55rem;
-        letter-spacing: 0.1em;
-    }
 }
 
 /* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-    .contact-pulse {
-        animation: none;
-        display: none;
-    }
-
     .contact-node-icon,
     .contact-node-label {
         transition: none;

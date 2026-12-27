@@ -146,34 +146,48 @@
 .project-tags span {
     padding: 5px 10px;
 
-    background: rgba(130, 182, 244, 0.06);
+    background: rgba(130, 182, 244, 0.04);
     border: 1px solid var(--border);
-    border-radius: 5px;
+    border-radius: 4px;
 
     font-size: 0.7rem;
     color: var(--accent);
 }
 
+/* SIMPLIFIED HOMEPAGE PROJECT TAGS */
+
+#projects .project-tags {
+    gap: 6px 14px;
+}
+
+#projects .project-tags span {
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
 /* PROJECT LINK */
 
 .project-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display: inline-flex;
+    align-self: flex-start;
+    text-decoration: underline;
 
     margin-top: auto;
 
     font-size: 0.85rem;
     font-weight: 600;
     color: var(--accent);
+
+    text-underline-offset: 4px;
 }
 
-.project-link span {
-    transition: transform 0.3s ease;
-}
-
-.project-link:hover span {
-    transform: translateX(5px);
+.project-link:hover {
+    color: var(--text-primary);
 }
 
 /* CAROUSEL CONTROLS */
@@ -270,53 +284,27 @@
 /* PROJECT COUNTER */
 
 .carousel-counter {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    margin-top: 20px;
-
-    font-family: var(--font-heading);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    font-variant-numeric: tabular-nums;
-
-    color: var(--text-secondary);
-}
-
-#current-project {
-    color: var(--accent);
-}
-
-.counter-divider {
-    opacity: 0.4;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }
 
 /* DRAG INSTRUCTION */
 
 .carousel-instruction {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+    text-align: center;
 
     margin-top: 16px;
 
-    font-family: var(--font-heading);
-    font-size: 0.6rem;
-    letter-spacing: 0.2em;
-
+    font-size: 0.75rem;
     color: var(--text-secondary);
     opacity: 0.7;
 }
-
-.carousel-instruction svg {
-    width: 20px;
-    height: 20px;
-    color: var(--accent);
-}
-
 /* MOBILE LAYOUT */
 
 @media (max-width: 768px) {
