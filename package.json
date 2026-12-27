@@ -1,0 +1,31 @@
+
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Personal engineering portfolio showcasing my projects, experience and technical skills.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lucas-cherian/portfolio.git"
+  },
+  "keywords": [
+    "portfolio",
+    "engineering",
+    "engineering-physics"
+  ],
+  "author": "Lucas Cherian",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lucas-cherian/portfolio/issues"
+  },
+  "homepage": "https://lucas-cherian.github.io/portfolio/",
+  "devDependencies": {
+    "vite": "^8.3.8"
+  }
+}

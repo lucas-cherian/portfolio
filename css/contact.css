@@ -1,0 +1,317 @@
+/* Contact — reserved for future styling. */
+/* CONTACT SECTION */
+
+#contact {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#contact .section-subtitle {
+    margin-bottom: 10px;
+}
+
+/* ORBITAL CONTAINER */
+
+.contact-orbit {
+    position: relative;
+
+    width: 100%;
+    max-width: 650px;
+    aspect-ratio: 600 / 440;
+
+    margin: 10px auto 30px;
+}
+
+.contact-orbit-lines {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+.orbit-primary {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1;
+    stroke-dasharray: 4 7;
+    opacity: 0.4;
+}
+
+.orbit-secondary {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1;
+    opacity: 0.15;
+}
+
+/* CENTRAL COMMUNICATION HUB */
+
+.contact-hub {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 25%;
+    aspect-ratio: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #1b3554,
+        #0b1525
+    );
+
+    box-shadow: 0 0 40px rgba(130, 182, 244, 0.15);
+}
+
+.contact-hub::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+
+    border: 1px dashed rgba(130, 182, 244, 0.25);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.contact-initials {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+
+    color: var(--text-primary);
+}
+
+.contact-hub-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    font-family: var(--font-heading);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+
+    color: var(--accent);
+}
+
+/* COMMUNICATION PULSE */
+
+.contact-pulse {
+    position: absolute;
+    inset: 0;
+
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    animation: contact-pulse 4s ease-out infinite;
+}
+
+@keyframes contact-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    80%, 100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* CONTACT NODES */
+
+.contact-node {
+    position: absolute;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.contact-node-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 78px;
+    height: 78px;
+
+    border: 1px solid rgba(130, 182, 244, 0.6);
+    border-radius: 50%;
+
+    background: #10243b;
+
+    box-shadow: 0 0 20px rgba(130, 182, 244, 0.1);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.contact-node-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.contact-node-label {
+    position: absolute;
+    top: calc(100% + 14px);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    white-space: nowrap;
+
+    color: var(--text-secondary);
+
+    transition: color 0.3s ease;
+}
+
+/* ORBITAL NODE POSITIONS */
+
+.contact-email {
+    top: 12.5%;
+    left: 50%;
+}
+
+.contact-linkedin {
+    top: 68.75%;
+    left: 16.8%;
+}
+
+.contact-resume {
+    top: 68.75%;
+    left: 83.2%;
+}
+
+/* HOVER EFFECTS */
+
+.contact-node:hover .contact-node-icon,
+.contact-node:focus-visible .contact-node-icon {
+    transform: scale(1.12);
+
+    background: #1f4063;
+    border-color: var(--accent);
+
+    box-shadow: 0 0 30px rgba(130, 182, 244, 0.35);
+}
+
+.contact-node:hover .contact-node-label,
+.contact-node:focus-visible .contact-node-label {
+    color: var(--accent);
+}
+
+/* COMMUNICATION STATUS */
+
+.contact-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+
+    color: var(--text-secondary);
+}
+
+.contact-status-dot {
+    display: inline-block;
+
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+    .contact-orbit {
+        margin: 30px auto;
+    }
+
+    .contact-node-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .contact-node-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .contact-node-label {
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        top: calc(100% + 8px);
+    }
+
+    .contact-hub {
+        gap: 4px;
+    }
+
+    .contact-hub::before {
+        inset: 5px;
+    }
+
+    .contact-initials {
+        font-size: 1.5rem;
+    }
+
+    .contact-hub-status {
+        font-size: 0.45rem;
+        letter-spacing: 0.05em;
+    }
+
+    .contact-status {
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-pulse {
+        animation: none;
+        display: none;
+    }
+
+    .contact-node-icon,
+    .contact-node-label {
+        transition: none;
+    }
+}

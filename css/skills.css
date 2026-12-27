@@ -1,0 +1,347 @@
+/* Skills — reserved for future styling. */
+/* TECHNICAL SKILLS SECTION */
+
+#skills {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+.skills-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* CONSTELLATION */
+
+.skills-constellation {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.constellation-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.constellation-lines line {
+    stroke: var(--accent);
+    stroke-width: 1;
+    stroke-dasharray: 4 7;
+    opacity: 0.3;
+}
+
+.constellation-orbit {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1;
+    stroke-dasharray: 3 8;
+    opacity: 0.15;
+}
+
+/* CENTRAL ENGINEERING PHYSICS NODE */
+
+.constellation-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 25%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        circle,
+        #1b3554,
+        #0b1525
+    );
+
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 35px rgba(130, 182, 244, 0.15);
+
+    font-family: var(--font-heading);
+    font-size: clamp(0.6rem, 1.1vw, 0.95rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+}
+
+.constellation-center::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    border: 1px dashed rgba(130, 182, 244, 0.3);
+    border-radius: 50%;
+}
+
+/* CATEGORY NODES */
+
+.skill-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-family: var(--font-heading);
+}
+
+.skill-star {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+
+    background: #10243b;
+    border: 1px solid rgba(130, 182, 244, 0.5);
+
+    color: var(--accent);
+    font-size: 1.5rem;
+
+    box-shadow: 0 0 18px rgba(130, 182, 244, 0.1);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.skill-name {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 145px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    text-align: center;
+
+    transition: color 0.3s ease;
+}
+
+/* CATEGORY POSITIONS */
+
+.skill-node[data-category="programming"] {
+    top: 13.333%;
+    left: 50%;
+}
+
+.skill-node[data-category="modelling"] {
+    top: 31.667%;
+    left: 81.667%;
+}
+
+.skill-node[data-category="cad"] {
+    top: 68.333%;
+    left: 81.667%;
+}
+
+.skill-node[data-category="electronics"] {
+    top: 86.667%;
+    left: 50%;
+}
+
+.skill-node[data-category="manufacturing"] {
+    top: 68.333%;
+    left: 18.333%;
+}
+
+.skill-node[data-category="data"] {
+    top: 31.667%;
+    left: 18.333%;
+}
+
+/* HOVER AND ACTIVE STATES */
+
+.skill-node:hover .skill-star,
+.skill-node.active .skill-star,
+.skill-node:focus-visible .skill-star {
+    transform: scale(1.12);
+    background: #1f4063;
+    border-color: var(--accent);
+    box-shadow: 0 0 25px rgba(130, 182, 244, 0.35);
+}
+
+.skill-node:hover .skill-name,
+.skill-node.active .skill-name {
+    color: var(--accent);
+}
+
+/* INFORMATION PANEL */
+
+.skills-panel {
+    min-height: 350px;
+    padding: 32px;
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    text-align: left;
+}
+
+.skills-panel-label {
+    display: block;
+    margin-bottom: 18px;
+
+    font-family: var(--font-heading);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+}
+
+#skills-panel-title {
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+}
+
+#skills-panel-description {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+#skills-panel-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* INDIVIDUAL SKILL CARDS */
+
+.skill-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 14px 16px;
+
+    background: rgba(130, 182, 244, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    transition: border-color 0.3s ease;
+}
+
+.skill-item:hover {
+    border-color: var(--accent);
+}
+
+.skill-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    background: rgba(130, 182, 244, 0.08);
+    border-radius: 6px;
+
+    font-size: 0.8rem;
+    color: var(--accent);
+}
+
+.skill-item-icon img {
+    width: 75%;
+    height: 75%;
+    object-fit: contain;
+}
+
+.skill-item-text h4 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
+
+.skill-item-text p {
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+/* TABLET LAYOUT */
+
+@media (max-width: 1000px) {
+    .skills-layout {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+        gap: 40px;
+    }
+
+    .skills-panel {
+        min-height: 280px;
+    }
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 600px) {
+    .skills-constellation {
+        max-width: 420px;
+    }
+
+    .skill-star {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .skill-name {
+        width: 100px;
+        font-size: 0.6rem;
+        top: calc(100% + 8px);
+    }
+
+    .constellation-center {
+        font-size: 0.55rem;
+        letter-spacing: 0.04em;
+    }
+
+    .constellation-center::before {
+        inset: -7px;
+    }
+
+    .skills-panel {
+        padding: 22px;
+    }
+
+    #skills-panel-title {
+        font-size: 1.3rem;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-star,
+    .skill-name,
+    .skill-item {
+        transition: none;
+    }
+}

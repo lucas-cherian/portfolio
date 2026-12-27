@@ -1,0 +1,11 @@
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+    .star.twinkle,
+    .earth-surface {
+        animation: none;
+    }
+
+    .shooting-star {
+        display: none;
+    }
+}

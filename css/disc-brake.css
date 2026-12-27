@@ -1,0 +1,863 @@
+
+/* ==============================
+   DISC BRAKE PROJECT
+   ============================== */
+
+.brake-page {
+    --thermal-accent: #efb77b;
+}
+
+
+/* PROJECT SECTIONS */
+
+.brake-section {
+    padding: 65px 0;
+    border-top: 1px solid var(--border);
+    scroll-margin-top: 120px;
+}
+
+.brake-section h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.brake-section h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.brake-section p {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.85;
+}
+
+.brake-section .brake-subtitle {
+    max-width: 700px;
+    margin: 0 auto 36px;
+    text-align: center;
+}
+
+.brake-panel {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+}
+
+
+/* TECHNICAL TAGS */
+
+.brake-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 28px;
+}
+
+.brake-tags span {
+    padding: 7px 13px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: rgba(130, 182, 244, 0.05);
+    color: var(--accent);
+    font-size: 0.78rem;
+}
+
+
+/* PROJECT STATISTICS */
+
+.brake-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    max-width: 780px;
+    margin: 44px auto 0;
+}
+
+.brake-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 26px 16px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.brake-stat strong {
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-weight: 600;
+}
+
+.brake-stat span {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* PROJECT OVERVIEW */
+
+.brake-overview {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+    gap: 50px;
+    margin-top: 40px;
+}
+
+.brake-description p + p {
+    margin-top: 18px;
+}
+
+.brake-objective {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.brake-objective:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.brake-objective span {
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    padding-top: 3px;
+}
+
+.brake-objective p {
+    font-size: 0.85rem;
+    line-height: 1.65;
+}
+
+
+/* INTERACTIVE MODELLING TABS */
+
+.model-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.model-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 10px;
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    color: var(--text-secondary);
+    font: inherit;
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.model-tab span {
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+}
+
+.model-tab strong {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.model-tab small {
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+}
+
+.model-tab:hover,
+.model-tab.active {
+    border-color: var(--accent);
+    background: rgba(130, 182, 244, 0.1);
+    color: var(--text-primary);
+}
+
+.model-content {
+    padding: 20px;
+}
+
+.model-content.refresh {
+    animation: model-fade 0.3s ease;
+}
+
+@keyframes model-fade {
+    from {
+        opacity: 0.5;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.model-description {
+    padding: 26px 6px 6px;
+}
+
+.model-description .brake-tags {
+    justify-content: flex-start;
+    margin-top: 18px;
+}
+
+
+/* SIMULATION FIGURES */
+
+.brake-figure-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.brake-figure {
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background: rgba(8, 16, 29, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.brake-image {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 16px;
+
+    overflow: hidden;
+    border: none;
+    border-bottom: 1px solid var(--border);
+
+    background: #0a1321;
+    color: var(--text-secondary);
+    font: inherit;
+    text-align: center;
+}
+
+.brake-image small {
+    font-size: 0.72rem;
+    opacity: 0.6;
+}
+
+.brake-image:disabled {
+    cursor: default;
+}
+
+.brake-image.has-image {
+    padding: 0;
+    cursor: zoom-in;
+}
+
+.brake-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.brake-image .expand-icon {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: rgba(5, 8, 16, 0.9);
+    color: var(--accent);
+    font-size: 1.1rem;
+
+    transition: background 0.2s ease;
+}
+
+.brake-image:hover .expand-icon {
+    background: #19334e;
+}
+
+.brake-figure figcaption {
+    padding: 16px 18px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+}
+
+.brake-figure figcaption h3 {
+    font-size: 1rem;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.brake-figure figcaption p {
+    font-size: 0.82rem;
+    line-height: 1.65;
+}
+
+
+/* SIMULATION SETUP */
+
+.setup-panel {
+    padding: 20px;
+}
+
+.setup-panel > .brake-figure {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.setup-panel .brake-image {
+    aspect-ratio: 16 / 9;
+}
+
+.setup-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.setup-card {
+    padding: 22px;
+    background: rgba(5, 8, 16, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.setup-card span {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+    font-size: 0.78rem;
+}
+
+.setup-card strong {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--accent);
+}
+
+.setup-card p {
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+
+/* SIMULATION RESULTS */
+
+.thermal-result {
+    padding: 30px;
+}
+
+.thermal-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0 32px;
+    text-align: center;
+}
+
+.thermal-stat span {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.thermal-stat strong {
+    color: var(--thermal-accent);
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.thermal-stat p {
+    max-width: 550px;
+    font-size: 0.85rem;
+}
+
+.thermal-result .brake-figure {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.thermal-result .brake-image {
+    aspect-ratio: 16 / 9;
+}
+
+.interpretation-panel {
+    margin-top: 18px;
+}
+
+.interpretation-panel p + p {
+    margin-top: 14px;
+}
+
+
+/* LIMITATIONS AND TAKEAWAYS */
+
+.brake-card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 36px;
+}
+
+.brake-info-card {
+    padding: 26px;
+    border-top: 2px solid rgba(130, 182, 244, 0.5);
+}
+
+.card-number {
+    display: block;
+    margin-bottom: 20px;
+    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.brake-info-card h3 {
+    font-size: 1.1rem;
+}
+
+.brake-info-card p {
+    font-size: 0.85rem;
+}
+
+
+/* RETURN BUTTON */
+
+.brake-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 0 40px;
+    text-align: center;
+}
+
+.brake-footer .orbital-divider {
+    margin: 0 auto 10px;
+}
+
+.brake-return-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 24px;
+
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--accent);
+    font-size: 0.85rem;
+    text-decoration: none;
+
+    transition: 0.25s ease;
+}
+
+.brake-return-button:hover {
+    border-color: var(--accent);
+    background: rgba(130, 182, 244, 0.1);
+}
+
+
+/* IMAGE LIGHTBOX */
+
+.brake-lightbox {
+    position: fixed;
+    inset: 0;
+
+    width: min(1200px, 92vw);
+    max-height: 92vh;
+
+    margin: auto;
+    padding: 44px 20px 20px;
+
+    overflow: auto;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--space);
+    color: var(--text-primary);
+}
+
+.brake-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(6px);
+}
+
+.brake-lightbox img {
+    display: block;
+    width: 100%;
+    max-height: 76vh;
+    object-fit: contain;
+}
+
+.brake-lightbox p {
+    margin-top: 14px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+#brake-lightbox-close {
+    position: absolute;
+    top: 6px;
+    right: 14px;
+
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.brake-page button:focus-visible,
+.brake-return-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .brake-overview {
+        gap: 28px;
+    }
+
+    .brake-card-grid {
+        gap: 12px;
+    }
+
+    .brake-info-card {
+        padding: 20px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .brake-section {
+        padding: 45px 0;
+    }
+
+    .brake-overview {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .brake-panel {
+        padding: 20px;
+    }
+
+    .brake-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .model-tab {
+        padding: 16px 8px;
+    }
+
+    .model-tab strong {
+        font-size: 0.8rem;
+    }
+
+    .model-tab small {
+        display: none;
+    }
+
+    .model-description {
+        padding: 22px 0 0;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .brake-stats {
+        gap: 8px;
+    }
+
+    .brake-stat {
+        padding: 18px 8px;
+    }
+
+    .brake-stat strong {
+        font-size: 1.4rem;
+    }
+
+    .brake-stat span {
+        font-size: 0.68rem;
+    }
+
+    .brake-figure-grid,
+    .setup-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .model-tabs {
+        gap: 6px;
+    }
+
+    .model-tab strong {
+        font-size: 0.72rem;
+    }
+
+    .setup-card {
+        padding: 18px;
+    }
+
+    .thermal-result {
+        padding: 16px;
+    }
+
+    .brake-lightbox {
+        padding: 42px 10px 16px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .brake-page *,
+    .brake-page *::before,
+    .brake-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
+/* MULTISCALE MODELLING REDESIGN */
+
+.model-content {
+    padding: 26px;
+}
+
+.model-description {
+    padding: 0 0 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+}
+
+.model-description h3 {
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+.model-description .brake-tags {
+    margin-top: 16px;
+}
+
+/* Figure layout */
+
+#model-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+}
+
+#model-figures .brake-figure {
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+}
+
+/* Preserve natural image proportions */
+
+#model-figures .brake-image {
+    aspect-ratio: auto;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+}
+
+#model-figures .brake-image:disabled {
+    min-height: 180px;
+    background: #0a1321;
+}
+
+#model-figures .brake-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Simplified figure captions */
+
+#model-figures figcaption {
+    padding: 12px 2px 0;
+}
+
+#model-figures figcaption h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+
+#model-figures figcaption p {
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+/* Full-width velocity graph */
+
+#model-figures .brake-figure:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .model-content {
+        padding: 16px;
+    }
+
+    #model-figures {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+}
+/* LIGHTBOX CLOSE BUTTON FIX */
+
+#brake-lightbox-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: transparent;
+    outline: none;
+    box-shadow: none;
+    transition: background 0.2s ease;
+}
+
+#brake-lightbox-close:hover {
+    background: rgba(130, 182, 244, 0.1);
+    color: var(--accent);
+}
+
+#brake-lightbox-close:focus-visible {
+    outline: 1px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* COMPACT MULTISCALE MODELLING */
+
+#modelling h2 {
+    margin-bottom: 14px;
+}
+
+#modelling .brake-subtitle {
+    margin-bottom: 20px;
+}
+
+#modelling .model-tabs {
+    margin-bottom: 12px;
+}
+
+#modelling .model-tab {
+    padding: 12px 10px;
+    gap: 4px;
+}
+
+#modelling .model-tab span {
+    font-size: 1rem;
+}
+
+#modelling .model-content {
+    padding: 20px;
+}
+
+#modelling .model-description {
+    padding: 0 0 14px;
+    margin-bottom: 16px;
+}
+
+#modelling .model-description h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+#modelling .model-description p {
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+#modelling .brake-tags {
+    margin-top: 10px;
+}
+
+#modelling .brake-tags span {
+    padding: 4px 10px;
+}
+
+@media (min-width: 900px) {
+
+    #model-figures .brake-image img {
+        max-height: 32vh;
+        width: 100%;
+        object-fit: contain;
+    }
+
+    #model-figures .brake-figure:nth-child(3) img {
+        max-height: 40vh;
+    }
+
+}

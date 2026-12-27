@@ -1,0 +1,561 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Disc Brake Heat Dissipation | Lucas Cherian</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/project-page.css">
+    <link rel="stylesheet" href="../css/disc-brake.css">
+</head>
+
+<body class="project-page brake-page">
+
+    <div class="project-background" id="project-background" aria-hidden="true">
+        <div class="project-starfield" id="project-starfield"></div>
+    </div>
+
+    <header id="header"></header>
+
+
+    <main class="project-main">
+
+        <!-- PROJECT INTRODUCTION -->
+
+        <section class="project-hero">
+
+            <h1>Disc Brake Heat Dissipation</h1>
+
+            <div class="orbital-divider" aria-hidden="true">
+                <span></span>
+            </div>
+
+            <p>
+                A multiscale computational investigation into the
+                thermal performance of drilled disc brake rotors
+                under sustained braking conditions.
+            </p>
+
+            <div class="brake-tags">
+                <span>COMSOL Multiphysics</span>
+                <span>Heat Transfer</span>
+                <span>Fluid Dynamics</span>
+                <span>Homogenization</span>
+            </div>
+
+            <div class="brake-stats">
+
+                <div class="brake-stat">
+                    <strong>~25°C</strong>
+                    <span>Simulated Temperature Reduction</span>
+                </div>
+
+                <div class="brake-stat">
+                    <strong>40 km/h</strong>
+                    <span>Vehicle Speed</span>
+                </div>
+
+                <div class="brake-stat">
+                    <strong>7°</strong>
+                    <span>Downhill Incline</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="brake-section" id="overview">
+
+            <h2>Project Overview</h2>
+
+            <div class="brake-overview">
+
+                <div class="brake-description">
+
+                    <h3>The Engineering Problem</h3>
+
+                    <p>
+                        During sustained braking, friction converts
+                        mechanical energy into thermal energy.
+                        Excessive rotor temperatures can compromise
+                        braking performance and increase component wear.
+                    </p>
+
+                    <p>
+                        Drilled brake rotors introduce geometric
+                        features that influence airflow, heat transfer
+                        and the thermal mass of the rotor.
+                    </p>
+
+                    <p>
+                        This project investigates the thermal
+                        implications of these features through a
+                        multiscale computational approach, connecting
+                        local fluid behaviour to full-scale rotor
+                        performance.
+                    </p>
+
+                </div>
+
+                <div class="brake-panel objectives-panel">
+
+                    <h3>Design Objectives</h3>
+
+                    <div class="brake-objective">
+                        <span>01</span>
+                        <p>Characterize local airflow around drilled features.</p>
+                    </div>
+
+                    <div class="brake-objective">
+                        <span>02</span>
+                        <p>Determine effective modelling properties.</p>
+                    </div>
+
+                    <div class="brake-objective">
+                        <span>03</span>
+                        <p>Develop a full-scale brake rotor model.</p>
+                    </div>
+
+                    <div class="brake-objective">
+                        <span>04</span>
+                        <p>Compare simulated thermal performance.</p>
+                    </div>
+
+                    <div class="brake-objective">
+                        <span>05</span>
+                        <p>Evaluate modelling assumptions and limitations.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE MULTISCALE MODELLING -->
+
+        <section class="brake-section" id="modelling">
+
+            <h2>Multiscale Modelling</h2>
+
+            <p class="brake-subtitle">
+                Explore the computational methodology, from
+                individual drilled features to the complete
+                brake rotor.
+            </p>
+
+            <div class="model-tabs"
+                 role="group"
+                 aria-label="Select modelling stage">
+
+                <button class="model-tab active"
+                        data-stage="fine"
+                        aria-pressed="true">
+
+                    <span>01</span>
+                    <strong>Fine Grain</strong>
+                    <small>Local fluid behaviour</small>
+
+                </button>
+
+                <button class="model-tab"
+                        data-stage="homogenization"
+                        aria-pressed="false">
+
+                    <span>02</span>
+                    <strong>Homogenization</strong>
+                    <small>Effective properties</small>
+
+                </button>
+
+                <button class="model-tab"
+                        data-stage="coarse"
+                        aria-pressed="false">
+
+                    <span>03</span>
+                    <strong>Coarse Grain</strong>
+                    <small>Full rotor model</small>
+
+                </button>
+
+            </div>
+
+            <div class="brake-panel model-content">
+
+    <div class="model-description" aria-live="polite">
+
+        <h3 id="model-title">Fine-Grain Modelling</h3>
+
+        <p id="model-description">
+            Investigating local airflow behaviour
+            around individual drilled features.
+        </p>
+
+        <div class="brake-tags" id="model-tags"></div>
+
+    </div>
+
+    <div id="model-figures" class="brake-figure-grid">
+        <!-- Generated by JavaScript -->
+    </div>
+
+</div>
+
+        </section>
+
+
+        <!-- SIMULATION SETUP -->
+
+        <section class="brake-section" id="setup">
+
+            <h2>Simulation Setup</h2>
+
+            <p class="brake-subtitle">
+                Modelling the thermal and fluid behaviour of a
+                brake rotor during sustained downhill braking.
+            </p>
+
+            <div class="brake-panel setup-panel">
+
+                <figure class="brake-figure">
+
+                    <button class="brake-image"
+                            data-image="boundary-conditions"
+                            data-caption="Brake rotor boundary conditions"
+                            disabled>
+
+                        <span>Boundary Conditions</span>
+                        <small>Presentation figure pending</small>
+
+                    </button>
+
+                    <figcaption>
+                        Annotated brake rotor boundary conditions
+                    </figcaption>
+
+                </figure>
+
+                <div class="setup-grid">
+
+                    <div class="setup-card">
+                        <span>Vehicle Speed</span>
+                        <strong>40 km/h</strong>
+                        <p>Modelled driving condition</p>
+                    </div>
+
+                    <div class="setup-card">
+                        <span>Road Incline</span>
+                        <strong>7°</strong>
+                        <p>Sustained downhill braking</p>
+                    </div>
+
+                    <div class="setup-card">
+                        <span>Heat Transfer</span>
+                        <strong>Frictional Heating</strong>
+                        <p>Thermal energy generated during braking</p>
+                    </div>
+
+                    <div class="setup-card">
+                        <span>Fluid Dynamics</span>
+                        <strong>Convective Cooling</strong>
+                        <p>Heat exchange between the rotor and airflow</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MULTIPHYSICS SIMULATION -->
+
+        <section class="brake-section" id="simulation">
+
+            <h2>Multiphysics Simulation</h2>
+
+            <p class="brake-subtitle">
+                Evaluating the interaction between airflow
+                and thermal transport using COMSOL Multiphysics.
+            </p>
+
+            <div class="brake-figure-grid">
+
+                <figure class="brake-figure">
+
+                    <button class="brake-image"
+                            data-image="rotor-velocity"
+                            data-caption="Full rotor velocity field"
+                            disabled>
+
+                        <span>Velocity Field</span>
+                        <small>Presentation figure pending</small>
+
+                    </button>
+
+                    <figcaption>
+
+                        <h3>Velocity Field</h3>
+
+                        <p>
+                            Computational representation of
+                            airflow around the brake rotor.
+                        </p>
+
+                    </figcaption>
+
+                </figure>
+
+                <figure class="brake-figure">
+
+                    <button class="brake-image"
+                            data-image="rotor-temperature"
+                            data-caption="Full rotor temperature distribution"
+                            disabled>
+
+                        <span>Temperature Distribution</span>
+                        <small>Presentation figure pending</small>
+
+                    </button>
+
+                    <figcaption>
+
+                        <h3>Temperature Distribution</h3>
+
+                        <p>
+                            Predicted thermal behaviour of
+                            the rotor under braking conditions.
+                        </p>
+
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- SIMULATION RESULTS -->
+
+        <section class="brake-section" id="results">
+
+            <h2>Simulation Results</h2>
+
+            <div class="brake-panel thermal-result">
+
+                <div class="thermal-stat">
+
+                    <span>Simulated Temperature Reduction</span>
+
+                    <strong>~25°C</strong>
+
+                    <p>
+                        Compared with the solid rotor under
+                        the modelled braking conditions.
+                    </p>
+
+                </div>
+
+                <figure class="brake-figure">
+
+                    <button class="brake-image"
+                            data-image="thermal-results"
+                            data-caption="Final thermal simulation results"
+                            disabled>
+
+                        <span>Final Temperature Heatmap</span>
+                        <small>Presentation figure pending</small>
+
+                    </button>
+
+                    <figcaption>
+                        Final thermal simulation results
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+            <div class="brake-panel interpretation-panel">
+
+                <h3>Interpretation</h3>
+
+                <p>
+                    The computational results indicate a potential
+                    thermal advantage for the drilled rotor under
+                    the selected modelling conditions.
+                </p>
+
+                <p>
+                    These findings demonstrate the value of
+                    multiscale modelling for evaluating engineering
+                    design alternatives. Experimental validation
+                    would be required to establish real-world
+                    braking performance.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LIMITATIONS AND FUTURE IMPROVEMENTS -->
+
+        <section class="brake-section" id="improvements">
+
+            <h2>Limitations &amp; Future Improvements</h2>
+
+            <div class="brake-card-grid">
+
+                <article class="brake-panel brake-info-card">
+
+                    <span class="card-number">01</span>
+
+                    <h3>Turbulent Flow</h3>
+
+                    <p>
+                        Investigate turbulent airflow models to
+                        improve the representation of convective
+                        heat transfer under realistic operating
+                        conditions.
+                    </p>
+
+                </article>
+
+                <article class="brake-panel brake-info-card">
+
+                    <span class="card-number">02</span>
+
+                    <h3>Hole Geometry</h3>
+
+                    <p>
+                        Evaluate alternative hole sizes, shapes
+                        and distributions to investigate their
+                        influence on thermal performance.
+                    </p>
+
+                </article>
+
+                <article class="brake-panel brake-info-card">
+
+                    <span class="card-number">03</span>
+
+                    <h3>Structural Analysis</h3>
+
+                    <p>
+                        Investigate the mechanical implications
+                        of material removal, including stress
+                        concentrations and structural integrity.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- KEY TAKEAWAYS -->
+
+        <section class="brake-section" id="takeaways">
+
+            <h2>Key Takeaways</h2>
+
+            <div class="brake-card-grid">
+
+                <article class="brake-panel brake-info-card">
+
+                    <span class="card-number">01</span>
+
+                    <h3>Multiscale Modelling</h3>
+
+                    <p>
+                        Connecting local geometric behaviour
+                        to full-scale engineering models through
+                        effective properties.
+                    </p>
+
+                </article>
+
+                <article class="brake-panel brake-info-card">
+
+                    <span class="card-number">02</span>
+
+                    <h3>Computational Analysis</h3>
+
+                    <p>
+                        Applying coupled heat transfer and
+                        fluid dynamics simulations to investigate
+                        engineering design problems.
+                    </p>
+
+                </article>
+
+                <article class="brake-panel brake-info-card">
+
+                    <span class="card-number">03</span>
+
+                    <h3>Engineering Interpretation</h3>
+
+                    <p>
+                        Evaluating computational results,
+                        modelling assumptions and engineering
+                        design trade-offs.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- RETURN TO PROJECTS -->
+
+        <footer class="brake-footer">
+
+            <div class="orbital-divider" aria-hidden="true">
+                <span></span>
+            </div>
+
+            <a href="/portfolio/#projects"
+               class="brake-return-button">
+
+                ← Back to All Projects
+
+            </a>
+
+        </footer>
+
+    </main>
+
+
+    <!-- IMAGE LIGHTBOX -->
+
+    <dialog id="brake-lightbox"
+            class="brake-lightbox"
+            aria-label="Expanded simulation figure">
+
+        <button id="brake-lightbox-close"
+                aria-label="Close image viewer">×</button>
+
+        <img id="brake-lightbox-image" alt="">
+
+        <p id="brake-lightbox-caption"></p>
+
+    </dialog>
+
+
+    <script type="module" src="../js/project-page.js"></script>
+    <script type="module" src="../js/disc-brake.js"></script>
+
+</body>
+</html>

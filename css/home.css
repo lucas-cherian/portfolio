@@ -1,0 +1,252 @@
+
+/* HOMEPAGE */
+
+#home {
+    isolation: isolate;
+    overflow: hidden;
+}
+
+#home h1 {
+    font-size: clamp(2.5rem, 7vw, 6rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+
+    text-shadow: 0 0 40px rgba(130, 182, 244, 0.2);
+}
+
+#home p {
+    font-size: clamp(0.9rem, 2vw, 1.25rem);
+    letter-spacing: 0.08em;
+    margin-bottom: 40px;
+}
+
+/* HOMEPAGE ACTIONS */
+
+.home-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+/* SHARED BUTTON STYLING */
+
+.home-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-width: 180px;
+    min-height: 48px;
+    padding: 14px 28px;
+
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+}
+
+.home-button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.home-button:hover {
+    transform: translateY(-3px);
+}
+
+/* PRIMARY BUTTON */
+
+.home-button-primary {
+    background: var(--accent);
+    color: var(--space);
+}
+
+.home-button-primary:hover {
+    background: #a8cdf8;
+    box-shadow: 0 0 25px rgba(130, 182, 244, 0.3);
+}
+
+/* SECONDARY BUTTON */
+
+.home-button-secondary {
+    background: rgba(130, 182, 244, 0.06);
+    color: var(--accent);
+}
+
+.home-button-secondary:hover {
+    background: rgba(130, 182, 244, 0.15);
+    box-shadow: 0 0 25px rgba(130, 182, 244, 0.2);
+}
+
+/* KEYBOARD FOCUS */
+
+.home-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+}
+
+/* SCROLL INDICATOR */
+
+#home .scroll-indicator {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--text-secondary);
+
+    transition:
+        opacity 0.4s ease,
+        color 0.3s ease;
+}
+
+.scroll-indicator span {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    white-space: nowrap;
+}
+
+.scroll-indicator svg {
+    width: 24px;
+    height: 24px;
+
+    color: var(--accent);
+
+    animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+#home .scroll-indicator:hover {
+    color: var(--accent);
+}
+
+#home .scroll-indicator.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* SCROLL ANIMATION */
+
+@keyframes scroll-bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+/* CINEMATIC ENTRANCE */
+
+#home h1 {
+    animation: entrance-rise 1s ease-out 0.2s backwards;
+}
+
+#home p {
+    animation: entrance-fade 0.8s ease-out 0.6s backwards;
+}
+
+.home-actions {
+    animation: entrance-rise 0.8s ease-out 1s backwards;
+}
+
+#home .scroll-indicator {
+    animation: entrance-fade 0.8s ease-out 1.8s backwards;
+}
+
+/* ENTRANCE KEYFRAMES */
+
+@keyframes entrance-rise {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes entrance-fade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    #home h1 {
+        letter-spacing: 0.04em;
+    }
+
+    .home-actions {
+        gap: 12px;
+    }
+
+    .home-button {
+        min-width: 160px;
+        padding: 12px 20px;
+        font-size: 0.85rem;
+    }
+
+    #home .scroll-indicator {
+        bottom: 25px;
+    }
+}
+
+@media (max-width: 420px) {
+    .home-actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 240px;
+    }
+
+    .home-button {
+        width: 100%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    #home h1,
+    #home p,
+    .home-actions,
+    #home .scroll-indicator,
+    .scroll-indicator svg {
+        animation: none;
+    }
+
+    .home-button {
+        transition: none;
+    }
+
+    .home-button:hover {
+        transform: none;
+    }
+}

@@ -1,0 +1,99 @@
+<section id="skills" class="section">
+    <span class="section-label">MY TOOLKIT</span>
+    <h2>Technical Skills</h2>
+    <p class="section-subtitle">
+        Exploring engineering through a diverse collection
+        of technical skills, software and practical tools.
+    </p>
+
+    <div class="skills-layout">
+
+        <!-- SKILLS CONSTELLATION -->
+        <div class="skills-constellation">
+
+            <!-- CONNECTING LINES -->
+            <svg class="constellation-lines"
+                 viewBox="0 0 600 600"
+                 aria-hidden="true">
+                <circle cx="300" cy="300" r="220"
+                        class="constellation-orbit"/>
+                <line x1="300" y1="300" x2="300" y2="80"/>
+                <line x1="300" y1="300" x2="490" y2="190"/>
+                <line x1="300" y1="300" x2="490" y2="410"/>
+                <line x1="300" y1="300" x2="300" y2="520"/>
+                <line x1="300" y1="300" x2="110" y2="410"/>
+                <line x1="300" y1="300" x2="110" y2="190"/>
+            </svg>
+
+            <!-- CENTRAL NODE -->
+            <div class="constellation-center">
+                <span>ENGINEERING</span>
+                <span>PHYSICS</span>
+            </div>
+
+            <!-- CATEGORY NODES -->
+            <button type="button" class="skill-node"
+                    data-category="programming"
+                    aria-pressed="false">
+                <span class="skill-star">&lt;/&gt;</span>
+                <span class="skill-name">Programming</span>
+            </button>
+
+            <button type="button" class="skill-node"
+                    data-category="modelling"
+                    aria-pressed="false">
+                <span class="skill-star">∿</span>
+                <span class="skill-name">Modelling &amp; Simulation</span>
+            </button>
+
+            <button type="button" class="skill-node"
+                    data-category="cad"
+                    aria-pressed="false">
+                <span class="skill-star">◇</span>
+                <span class="skill-name">CAD &amp; Design</span>
+            </button>
+
+            <button type="button" class="skill-node"
+                    data-category="electronics"
+                    aria-pressed="false">
+                <span class="skill-star">Ω</span>
+                <span class="skill-name">Electronics</span>
+            </button>
+
+            <button type="button" class="skill-node"
+                    data-category="manufacturing"
+                    aria-pressed="false">
+                <span class="skill-star">⚙</span>
+                <span class="skill-name">Manufacturing</span>
+            </button>
+
+            <button type="button" class="skill-node"
+                    data-category="data"
+                    aria-pressed="false">
+                <span class="skill-star">▥</span>
+                <span class="skill-name">Data Analysis</span>
+            </button>
+
+        </div>
+
+        <!-- INTERACTIVE INFORMATION PANEL -->
+        <div class="skills-panel" aria-live="polite">
+            <span class="skills-panel-label">
+                TECHNICAL CONSTELLATION
+            </span>
+
+            <h3 id="skills-panel-title">
+                Explore my technical toolkit.
+            </h3>
+
+            <p id="skills-panel-description">
+                Select a category in the constellation
+                to explore my technical skills, software
+                and engineering tools.
+            </p>
+
+            <div id="skills-panel-content"></div>
+        </div>
+
+    </div>
+</section>

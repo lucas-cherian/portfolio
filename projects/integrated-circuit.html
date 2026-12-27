@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Circuit Design | Lucas Cherian</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/project-page.css">
+    <link rel="stylesheet" href="../css/integrated-circuit.css">
+</head>
+
+<body class="project-page circuit-page">
+
+    <div id="project-background" aria-hidden="true">
+        <div id="project-starfield"></div>
+    </div>
+
+    <header id="header"></header>
+
+    <main class="project-main">
+
+        <!-- INTRODUCTION -->
+
+        <section class="project-hero">
+
+            <h1>Digital Circuit Design</h1>
+
+            <div class="orbital-divider" aria-hidden="true">
+                <span></span>
+            </div>
+
+            <p>
+                Design and simulation of a sequential digital logic
+                circuit using finite state machines, flip-flops
+                and Karnaugh maps.
+            </p>
+
+            <div class="circuit-tags">
+                <span>Digital Logic</span>
+                <span>Finite State Machines</span>
+                <span>Karnaugh Maps</span>
+                <span>Multisim</span>
+                <span>Circuit Prototyping</span>
+            </div>
+
+            <div class="circuit-stats">
+                <div class="circuit-stat">
+                    <strong>5</strong>
+                    <span>Flip-Flops</span>
+                </div>
+
+                <div class="circuit-stat">
+                    <strong>13</strong>
+                    <span>Logic Gates</span>
+                </div>
+
+                <div class="circuit-stat">
+                    <strong>7</strong>
+                    <span>Integrated Circuits</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="circuit-section" id="overview">
+
+            <h2>Project Overview</h2>
+
+            <div class="circuit-panel">
+
+                <p>
+                    Completed as part of ENGPHYS 2E04 at McMaster
+                    University, this project involved developing
+                    a sequential digital circuit capable of
+                    displaying my nine-digit student number
+                    on a seven-segment display.
+                </p>
+
+                <p>
+                    The circuit was designed using finite state
+                    machine principles, Boolean algebra and
+                    Karnaugh maps before being simulated in
+                    Multisim and physically prototyped.
+                </p>
+
+                <h3>Design Objectives</h3>
+
+                <ul class="circuit-objectives">
+                    <li>Generate the required sequential output.</li>
+                    <li>Implement reliable state transitions.</li>
+                    <li>Minimize logic gate and IC requirements.</li>
+                    <li>Validate the circuit through simulation.</li>
+                    <li>Build and troubleshoot a physical prototype.</li>
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- DESIGN METHODOLOGY -->
+
+        <section class="circuit-section" id="methodology">
+
+            <h2>Design Methodology</h2>
+
+            <div class="methodology-steps"
+                 role="group"
+                 aria-label="Design methodology">
+
+                <button class="method-step active" data-step="0"
+                        aria-pressed="true">
+                    <span>01</span>
+                    State Machine
+                </button>
+
+                <button class="method-step" data-step="1"
+                        aria-pressed="false">
+                    <span>02</span>
+                    Excitation Tables
+                </button>
+
+                <button class="method-step" data-step="2"
+                        aria-pressed="false">
+                    <span>03</span>
+                    Karnaugh Maps
+                </button>
+
+                <button class="method-step" data-step="3"
+                        aria-pressed="false">
+                    <span>04</span>
+                    Optimization
+                </button>
+
+                <button class="method-step" data-step="4"
+                        aria-pressed="false">
+                    <span>05</span>
+                    Simulation
+                </button>
+
+                <button class="method-step" data-step="5"
+                        aria-pressed="false">
+                    <span>06</span>
+                    Prototyping
+                </button>
+
+            </div>
+
+            <div class="circuit-panel method-content"
+                 aria-live="polite">
+
+                <h3 id="method-title">Finite State Machine Design</h3>
+
+                <p id="method-description">
+                    Defined the required sequence, assigned states
+                    and established the transitions between each
+                    state. An additional state bit was used to
+                    distinguish repeated output digits.
+                </p>
+
+                <div id="method-tags" class="circuit-tags">
+                    <span>State Assignment</span>
+                    <span>Sequential Logic</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE STATE MACHINE -->
+
+        <section class="circuit-section" id="state-machine">
+
+            <h2>Interactive State Machine</h2>
+
+            <p class="circuit-intro">
+                Explore how a sequential logic system progresses
+                through its states and updates its digital output.
+            </p>
+
+            <div class="circuit-panel state-machine">
+
+                <div id="state-sequence"
+                     class="state-sequence"
+                     role="group"
+                     aria-label="Select a state">
+                </div>
+
+                <div class="state-dashboard">
+
+                    <div class="state-information">
+
+                        <div class="state-value">
+                            <span>Current State</span>
+                            <strong id="current-state">S0</strong>
+                        </div>
+
+                        <div class="state-value">
+                            <span>Next State</span>
+                            <strong id="next-state">S1</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="display-unit">
+
+                        <svg class="seven-segment"
+                             viewBox="0 0 120 200"
+                             role="img"
+                             aria-label="Displaying 4"
+                             id="digit-display">
+
+                            <polygon id="seg-a" class="segment"
+                                points="22,8 98,8 108,18 98,28 22,28 12,18"/>
+
+                            <polygon id="seg-b" class="segment"
+                                points="100,32 110,22 110,88 100,98 90,88 90,42"/>
+
+                            <polygon id="seg-c" class="segment"
+                                points="100,102 110,112 110,178 100,168 90,158 90,112"/>
+
+                            <polygon id="seg-d" class="segment"
+                                points="22,172 98,172 108,182 98,192 22,192 12,182"/>
+
+                            <polygon id="seg-e" class="segment"
+                                points="10,112 20,102 30,112 30,158 20,168 10,178"/>
+
+                            <polygon id="seg-f" class="segment"
+                                points="10,22 20,32 30,42 30,88 20,98 10,88"/>
+
+                            <polygon id="seg-g" class="segment"
+                                points="22,90 98,90 108,100 98,110 22,110 12,100"/>
+
+                        </svg>
+
+                        <span class="display-caption">
+                            Seven-Segment Output
+                        </span>
+
+                    </div>
+
+                    <div class="binary-output">
+
+                        <span>BCD Output</span>
+
+                        <div class="binary-bits">
+                            <div class="bit">0</div>
+                            <div class="bit">1</div>
+                            <div class="bit">0</div>
+                            <div class="bit">0</div>
+                        </div>
+
+                        <div class="bit-labels">
+                            <span>8</span>
+                            <span>4</span>
+                            <span>2</span>
+                            <span>1</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="state-controls">
+                    <button id="reset-state">Reset</button>
+                    <button id="advance-state">Next State →</button>
+                    <button id="run-state">Run</button>
+                </div>
+
+                <p class="simulation-note">
+                    Illustrative demonstration using a modified
+                    digit sequence for privacy. This is a
+                    behavioral visualization, not the original
+                    gate-level circuit simulation.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CIRCUIT DESIGN AND SIMULATION -->
+
+        <section class="circuit-section" id="circuit-design">
+
+            <h2>Circuit Design &amp; Simulation</h2>
+
+            <p class="circuit-intro">
+                Multisim was used to evaluate the digital logic
+                implementation and verify the expected sequence
+                before physical prototyping.
+            </p>
+
+            <div class="circuit-media-grid">
+
+                <figure class="circuit-media">
+                    <button class="image-slot"
+                            data-image="circuit-schematic"
+                            data-caption="Multisim Circuit Schematic"
+                            disabled>
+                        <span>Circuit Schematic</span>
+                        <small>Image placeholder</small>
+                    </button>
+
+                    <figcaption>
+                        <h3>Digital Logic Circuit</h3>
+                        <p>
+                            Implementation of the sequential
+                            logic system in Multisim.
+                        </p>
+                    </figcaption>
+                </figure>
+
+                <figure class="circuit-media">
+                    <button class="image-slot"
+                            data-image="circuit-simulation"
+                            data-caption="Multisim Simulation Results"
+                            disabled>
+                        <span>Simulation Results</span>
+                        <small>Image placeholder</small>
+                    </button>
+
+                    <figcaption>
+                        <h3>Simulation Verification</h3>
+                        <p>
+                            Verification of the expected
+                            sequential output and state transitions.
+                        </p>
+                    </figcaption>
+                </figure>
+
+            </div>
+
+        </section>
+
+
+        <!-- PHYSICAL IMPLEMENTATION -->
+
+        <section class="circuit-section" id="implementation">
+
+            <h2>Physical Implementation</h2>
+
+            <figure class="circuit-media hardware-media">
+
+                <button class="image-slot"
+                        data-image="circuit-prototype"
+                        data-caption="Physical Circuit Prototype"
+                        disabled>
+                    <span>Physical Circuit Prototype</span>
+                    <small>Image placeholder</small>
+                </button>
+
+                <figcaption>
+                    <p>
+                        Breadboard implementation of the
+                        sequential digital logic circuit.
+                        Physical testing involved wiring,
+                        troubleshooting and evaluating the
+                        hardware implementation.
+                    </p>
+                </figcaption>
+
+            </figure>
+
+        </section>
+
+
+        <!-- TESTING AND RESULTS -->
+
+        <section class="circuit-section" id="results">
+
+            <h2>Testing &amp; Results</h2>
+
+            <div class="results-grid">
+
+                <article class="circuit-panel result-card">
+
+                    <span class="result-status successful">
+                        Simulation Verified
+                    </span>
+
+                    <h3>Digital Simulation</h3>
+
+                    <p>
+                        The simulated circuit successfully
+                        generated the intended sequence,
+                        validating the digital logic design
+                        within the simulation environment.
+                    </p>
+
+                </article>
+
+                <article class="circuit-panel result-card">
+
+                    <span class="result-status incomplete">
+                        Hardware Limitations
+                    </span>
+
+                    <h3>Physical Testing</h3>
+
+                    <p>
+                        The physical prototype did not consistently
+                        reproduce the intended sequence. Extensive
+                        troubleshooting explored potential wiring,
+                        connection and component-related issues,
+                        although the root cause was not confirmed.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- KEY TAKEAWAYS -->
+
+        <section class="circuit-section" id="takeaways">
+
+            <h2>Key Takeaways</h2>
+
+            <div class="takeaway-grid">
+
+                <article class="circuit-panel">
+                    <h3>Digital Logic</h3>
+                    <p>
+                        Translating sequential behavior into
+                        state transitions and Boolean logic.
+                    </p>
+                </article>
+
+                <article class="circuit-panel">
+                    <h3>Circuit Optimization</h3>
+                    <p>
+                        Evaluating alternative logic implementations
+                        to reduce component requirements.
+                    </p>
+                </article>
+
+                <article class="circuit-panel">
+                    <h3>Hardware Debugging</h3>
+                    <p>
+                        Understanding the practical challenges
+                        of implementing simulated designs using
+                        physical electronic components.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="circuit-footer">
+        <a href="../#projects" class="back-to-projects">
+            ← Back to All Projects
+        </a>
+    </footer>
+
+
+    <!-- FULL-SCREEN IMAGE VIEWER -->
+
+    <dialog id="circuit-lightbox" class="circuit-lightbox">
+
+        <button id="close-lightbox"
+                aria-label="Close image viewer">×</button>
+
+        <img id="lightbox-image" alt="">
+
+        <p id="lightbox-caption"></p>
+
+    </dialog>
+
+    <script type="module" src="../js/project-page.js"></script>
+    <script type="module" src="../js/integrated-circuit.js"></script>
+
+</body>
+</html>

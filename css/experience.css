@@ -1,0 +1,346 @@
+/* Experience */
+
+.experience-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 950px;
+    padding-left: 40px;
+    text-align: left;
+}
+
+.experience-timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 10px;
+    width: 1px;
+    background: linear-gradient( to bottom, transparent, var(--accent) 10%, var(--accent) 90%, transparent );
+    opacity: 0.4;
+}
+
+.experience-card {
+    position: relative;
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    transition: border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-card:hover,
+.experience-card[open] {
+    border-color: rgba(130, 182, 244, 0.5);
+    box-shadow: 0 0 25px rgba(130, 182, 244, 0.08);
+}
+
+.experience-card::before {
+    content: "";
+    position: absolute;
+    top: 44px;
+    left: -36px;
+    width: 10px;
+    height: 10px;
+    background: var(--space);
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.experience-card:hover::before,
+.experience-card[open]::before {
+    background: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+}
+
+.experience-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 26px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.experience-header::-webkit-details-marker {
+    display: none;
+}
+
+.experience-header::marker {
+    content: "";
+}
+
+.experience-header:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 12px;
+}
+
+.organization-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    background: rgba(130, 182, 244, 0.07);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+.organization-logo img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+}
+
+.experience-heading {
+    flex: 1;
+    min-width: 0;
+}
+
+.experience-date {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+}
+
+.experience-heading h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.experience-heading p {
+    font-size: 0.85rem;
+}
+
+.experience-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: var(--accent);
+    font-size: 1.6rem;
+    font-weight: 400;
+    transition: transform 0.3s ease;
+}
+
+.experience-card[open] .experience-arrow {
+    transform: rotate(45deg);
+}
+
+.experience-body {
+    padding: 26px 32px 32px;
+    border-top: 1px solid var(--border);
+}
+
+.experience-body > p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+}
+
+.experience-body h4 {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.experience-body ul {
+    padding-left: 20px;
+    margin-bottom: 28px;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.experience-body li {
+    padding-left: 6px;
+    margin-bottom: 10px;
+}
+
+.experience-body li::marker {
+    color: var(--accent);
+}
+
+.experience-body .project-tags {
+    margin-bottom: 0;
+}
+
+@media (max-width: 768px) {
+    .experience-timeline {
+        padding-left: 26px;
+        gap: 18px;
+    }
+
+    .experience-timeline::before {
+        left: 5px;
+    }
+
+    .experience-card::before {
+        left: -26px;
+        top: 32px;
+    }
+
+    .experience-header {
+        padding: 18px;
+        gap: 14px;
+    }
+
+    .organization-logo {
+        width: 48px;
+        height: 48px;
+        font-size: 0.7rem;
+    }
+
+    .experience-heading h3 {
+        font-size: 1rem;
+    }
+
+    .experience-heading p {
+        font-size: 0.75rem;
+    }
+
+    .experience-date {
+        font-size: 0.65rem;
+    }
+
+    .experience-body {
+        padding: 20px;
+    }
+
+    .experience-arrow {
+        width: 20px;
+        font-size: 1.3rem;
+    }
+}
+/* SMOOTH EXPERIENCE TRANSITIONS */
+
+.experience-card {
+    overflow: visible;
+
+    transition:
+        border-color 0.35s ease,
+        background-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.experience-arrow {
+    transition: transform 0.35s ease;
+}
+
+.experience-header {
+    cursor: pointer;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .experience-card,
+    .experience-arrow {
+        transition: none;
+    }
+}
+
+.experience-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.experience-header {
+    flex-shrink: 0;
+}
+
+.experience-body {
+    min-height: 0;
+}
+/* TIMELINE ALIGNMENT FIX */
+
+.experience-timeline {
+    --timeline-indent: 40px;
+    --timeline-axis: 10px;
+
+    padding-left: var(--timeline-indent);
+}
+
+/* Vertical timeline */
+
+.experience-timeline::before {
+    left: var(--timeline-axis);
+    transform: translateX(-50%);
+}
+
+/* Remove the original orb */
+
+.experience-card::before {
+    display: none;
+}
+
+/* Position the orb relative to the header */
+
+.experience-header {
+    position: relative;
+}
+
+.experience-header::before {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: calc(
+        var(--timeline-axis) -
+        var(--timeline-indent) - 1px
+    );
+
+    transform: translate(-50%, -50%);
+
+    width: 18px;
+    height: 18px;
+
+    box-sizing: border-box;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+
+    background: var(--space);
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* Active orb highlight */
+
+.experience-card:hover .experience-header::before,
+.experience-card[open] .experience-header::before {
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+}
+
+/* Mobile alignment */
+
+@media (max-width: 768px) {
+    .experience-timeline {
+        --timeline-indent: 26px;
+        --timeline-axis: 10px;
+    }
+
+    .experience-header::before {
+        width: 14px;
+        height: 14px;
+    }
+}

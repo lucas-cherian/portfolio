@@ -1,0 +1,100 @@
+<header id="header">
+
+    <nav class="navigation" aria-label="Main navigation">
+
+        <!-- ORBITAL LOGO -->
+
+        <a href="#home"
+           class="nav-logo"
+           aria-label="Return to homepage">
+
+            <svg viewBox="0 0 60 60">
+
+                <circle cx="30" cy="30" r="22"
+                        class="logo-circle"/>
+
+                <ellipse cx="30" cy="30"
+                         rx="28" ry="12"
+                         transform="rotate(-40 30 30)"
+                         class="logo-orbit"/>
+
+                <text x="30" y="35"
+                      text-anchor="middle"
+                      class="logo-initials">LC</text>
+
+                <circle cx="48" cy="12" r="3"
+                        class="logo-satellite"/>
+
+            </svg>
+
+        </a>
+
+        <!-- MOBILE SECTION INDICATOR -->
+
+        <span id="nav-current-section">
+            HOME
+        </span>
+
+        <!-- MOBILE MENU BUTTON -->
+
+        <button class="nav-toggle"
+                id="nav-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                aria-controls="nav-waypoints">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+        <!-- ORBITAL WAYPOINTS -->
+
+        <div class="nav-waypoints" id="nav-waypoints">
+
+            <div class="nav-track" aria-hidden="true">
+                <div id="nav-progress"></div>
+            </div>
+
+            <a href="#home" class="nav-waypoint">
+                <span class="waypoint-dot"></span>
+                <span class="waypoint-label">Home</span>
+            </a>
+
+            <a href="#about" class="nav-waypoint">
+                <span class="waypoint-dot"></span>
+                <span class="waypoint-label">About</span>
+            </a>
+
+            <a href="#projects" class="nav-waypoint">
+                <span class="waypoint-dot"></span>
+                <span class="waypoint-label">Projects</span>
+            </a>
+
+            <a href="#experience" class="nav-waypoint">
+                <span class="waypoint-dot"></span>
+                <span class="waypoint-label">Experience</span>
+            </a>
+
+            <a href="#skills" class="nav-waypoint">
+                <span class="waypoint-dot"></span>
+                <span class="waypoint-label">Skills</span>
+            </a>
+
+            <a href="#beyond" class="nav-waypoint">
+                <span class="waypoint-dot"></span>
+                <span class="waypoint-label">Beyond</span>
+            </a>
+
+            <a href="#contact" class="nav-waypoint">
+                <span class="waypoint-dot"></span>
+                <span class="waypoint-label">Contact</span>
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>

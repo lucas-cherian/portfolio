@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Ultrasonic Range Finder engineering project by Lucas Cherian.">
+
+    <title>Ultrasonic Range Finder | Lucas Cherian</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/project-page.css">
+    <link rel="stylesheet" href="../css/ultrasonic.css">
+</head>
+
+<body class="project-page">
+
+    <!-- BACKGROUND -->
+
+    <div id="project-background" aria-hidden="true">
+        <div id="project-starfield"></div>
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <header id="header"></header>
+
+    <main class="project-main">
+
+        <!-- INTRODUCTION -->
+
+        <section class="project-hero">
+
+            <h1>Ultrasonic Range Finder</h1>
+
+            <div class="orbital-divider" aria-hidden="true">
+                <span></span>
+            </div>
+
+            <p>
+                An electronic distance measurement system integrating
+                ultrasonic sensing, analogue signal conditioning,
+                digital timing circuitry and numerical distance display.
+            </p>
+
+            <div class="ultrasonic-tags">
+                <span>Analogue Electronics</span>
+                <span>Digital Logic</span>
+                <span>Signal Conditioning</span>
+                <span>Systems Integration</span>
+            </div>
+
+            <div class="ultrasonic-specs">
+
+                <div class="spec-card">
+                    <strong>40 kHz</strong>
+                    <span>Ultrasonic Carrier</span>
+                </div>
+
+                <div class="spec-card">
+                    <strong>17.5 kHz</strong>
+                    <span>Timing Clock</span>
+                </div>
+
+                <div class="spec-card">
+                    <strong>10 Hz</strong>
+                    <span>Burst Repetition</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT OVERVIEW -->
+
+        <section class="ultrasonic-section" id="overview">
+
+            <h2>Project Overview</h2>
+
+            <div class="overview-grid">
+
+                <div class="overview-description">
+
+                    <h3>Purpose</h3>
+
+                    <p>
+                        The objective of this project was to develop
+                        an electronic system capable of determining
+                        the distance to an object using the time of
+                        flight of an ultrasonic signal.
+                    </p>
+
+                    <p>
+                        The system transmits periodic ultrasonic
+                        bursts and detects the reflected signal.
+                        Analogue circuitry conditions the received
+                        waveform, while digital timing and counting
+                        circuitry convert the elapsed time into a
+                        numerical distance reading.
+                    </p>
+
+                    <p>
+                        The design brings together multiple electronic
+                        subsystems, each performing a distinct function
+                        within the overall measurement process.
+                    </p>
+
+                </div>
+
+                <div class="objectives-panel">
+
+                    <h3>Design Objectives</h3>
+
+                    <div class="objective">
+                        <span>01</span>
+                        <p>Generate periodic ultrasonic bursts.</p>
+                    </div>
+
+                    <div class="objective">
+                        <span>02</span>
+                        <p>Detect and condition reflected signals.</p>
+                    </div>
+
+                    <div class="objective">
+                        <span>03</span>
+                        <p>Measure ultrasonic time of flight.</p>
+                    </div>
+
+                    <div class="objective">
+                        <span>04</span>
+                        <p>Convert elapsed time into distance.</p>
+                    </div>
+
+                    <div class="objective">
+                        <span>05</span>
+                        <p>Display the measurement numerically.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SYSTEM ARCHITECTURE -->
+
+        <section class="ultrasonic-section" id="architecture">
+
+            <h2>System Architecture</h2>
+
+            <p class="ultrasonic-subtitle">
+                Explore the individual subsystems and how they
+                contribute to the complete measurement process.
+            </p>
+
+            <div class="architecture-panel">
+
+                <div class="diagram-toolbar">
+
+                    <span>Functional Block Diagram</span>
+
+                    <span class="diagram-status">
+                        <span class="status-dot"></span>
+                        Interactive
+                    </span>
+
+                </div>
+
+                <div class="diagram-scroll">
+
+                    <svg id="system-diagram"
+    viewBox="35 60 815 520"
+    role="img"
+    aria-labelledby="diagram-title">
+
+    <title id="diagram-title">
+        Ultrasonic range finder functional block diagram
+    </title>
+
+    <defs>
+
+        <!-- BACKGROUND GRID -->
+
+        <pattern id="diagram-grid"
+            width="25" height="25"
+            patternUnits="userSpaceOnUse">
+
+            <path d="M25 0 H0 V25"
+                fill="none"
+                stroke="#82b6f4"
+                stroke-opacity="0.055"/>
+
+        </pattern>
+
+        <!-- SIGNAL ARROW -->
+
+        <marker id="signal-arrow"
+            markerWidth="7"
+            markerHeight="7"
+            refX="6"
+            refY="3.5"
+            orient="auto">
+
+            <path d="M0 0 L7 3.5 L0 7 Z"
+                fill="#82b6f4"/>
+
+        </marker>
+
+        <!-- SEVEN-SEGMENT DISPLAY SYMBOL -->
+
+        <g id="seven-segment">
+
+            <polygon points="24,8 51,8 56,13 50,18 23,18 18,13"/>
+
+            <polygon points="57,15 62,21 59,39 52,45 48,39 51,22"/>
+
+            <polygon points="52,48 57,54 54,72 47,78 43,72 46,55"/>
+
+            <polygon points="17,76 44,76 49,81 43,86 16,86 11,81"/>
+
+            <polygon points="11,48 16,54 13,72 6,78 2,72 5,55"/>
+
+            <polygon points="16,15 21,21 18,39 11,45 7,39 10,22"/>
+
+            <polygon points="19,42 46,42 51,47 45,52 18,52 13,47"/>
+
+            <circle cx="62" cy="82" r="4"/>
+
+        </g>
+
+    </defs>
+
+    <rect width="880" height="605"
+        fill="url(#diagram-grid)"/>
+
+
+    <!-- TRANSMISSION CONNECTIONS -->
+
+    <g class="diagram-wires">
+
+        <!-- Burst gate to 40 kHz clock -->
+
+        <path data-subsystem="transmission"
+            d="M257 114 H354"/>
+
+        <!-- 40 kHz clock to transmitter -->
+
+        <path data-subsystem="transmission"
+            d="M464 114 H695"/>
+
+
+        <!-- ECHO DETECTION CONNECTIONS -->
+
+        <!-- Receiver to first amplifier -->
+
+        <path data-subsystem="detection"
+            d="M695 201 H630"/>
+
+        <!-- First amplifier to second amplifier -->
+
+        <path data-subsystem="detection"
+            d="M587 201 H529"/>
+
+        <!-- Second amplifier to Schmitt trigger -->
+
+        <path data-subsystem="detection"
+            d="M485 201 H435"/>
+
+
+        <!-- TIMING AND CONTROL CONNECTIONS -->
+
+        <!-- Burst gate to latch: Start -->
+
+        <path data-subsystem="timing"
+            d="M202 138 H273 V177"/>
+
+        <!-- Schmitt trigger to latch: Stop -->
+
+        <path data-subsystem="timing"
+            d="M391 201 H355"/>
+
+        <!-- Latch to AND gate -->
+
+        <path data-subsystem="timing"
+            d="M260 225 V334 H289"/>
+
+        <!-- Timing clock to AND gate -->
+
+        <path data-subsystem="timing"
+            d="M196 353 H235 V355 H289"/>
+
+        <!-- AND gate to ones counter -->
+
+        <path data-subsystem="timing"
+            d="M333 344 L405 347"/>
+
+
+        <!-- DISTANCE DISPLAY CONNECTIONS -->
+
+        <!-- Ones counter to decoder -->
+
+        <path data-subsystem="display"
+            d="M515 359 H550"/>
+
+        <!-- Decoder to ones display -->
+
+        <path data-subsystem="display"
+            d="M660 359 H702"/>
+
+        <!-- Carry from ones counter to tens counter -->
+
+        <path data-subsystem="display"
+            d="M460 383 V473"/>
+
+        <!-- Tens counter to decoder -->
+
+        <path data-subsystem="display"
+            d="M515 496 H550"/>
+
+        <!-- Decoder to tens display -->
+
+        <path data-subsystem="display"
+            d="M660 496 H702"/>
+
+        <!-- Burst gate to tens counter: Reset -->
+
+        <path data-subsystem="display"
+            class="reset-wire"
+            d="M147 114 H65 V496 H405"/>
+
+    </g>
+
+
+    <!-- TRANSMISSION COMPONENTS -->
+
+    <g class="diagram-node"
+        data-subsystem="transmission">
+
+        <rect x="147" y="90"
+            width="110" height="48" rx="3"/>
+
+        <text x="202" y="118">
+            10 Hz Burst Gate
+        </text>
+
+    </g>
+
+
+    <g class="diagram-node"
+        data-subsystem="transmission">
+
+        <rect x="354" y="90"
+            width="110" height="48" rx="3"/>
+
+        <text x="409" y="118">
+            40 kHz Clock
+        </text>
+
+    </g>
+
+
+    <g class="diagram-node"
+        data-subsystem="transmission">
+
+        <rect x="695" y="90"
+            width="110" height="48" rx="3"/>
+
+        <text x="750" y="118">
+            Transmitter
+        </text>
+
+        <!-- Transducer symbol -->
+
+        <path class="component-symbol"
+            d="M805 108 H812 V120 H805
+               M812 108 L822 96 V132 L812 120 Z"/>
+
+    </g>
+
+
+    <!-- RECEIVER -->
+
+    <g class="diagram-node"
+        data-subsystem="detection">
+
+        <rect x="695" y="177"
+            width="110" height="48" rx="3"/>
+
+        <text x="750" y="205">
+            Receiver
+        </text>
+
+        <path class="component-symbol"
+            d="M805 195 H812 V207 H805
+               M812 195 L822 183 V219 L812 207 Z"/>
+
+    </g>
+
+
+    <!-- FIRST INVERTING AMPLIFIER -->
+
+    <g class="diagram-node"
+        data-subsystem="detection">
+
+        <polygon class="component-symbol"
+            points="587,201 630,179 630,223"/>
+
+        <text class="component-label"
+            x="609" y="239">
+            Inverted Amplifier
+        </text>
+
+    </g>
+
+
+    <!-- SECOND INVERTING AMPLIFIER -->
+
+    <g class="diagram-node"
+        data-subsystem="detection">
+
+        <polygon class="component-symbol"
+            points="485,201 529,179 529,223"/>
+
+        <text class="component-label"
+            x="507" y="239">
+            Inverted Amplifier
+        </text>
+
+    </g>
+
+
+    <!-- SCHMITT TRIGGER -->
+
+    <g class="diagram-node"
+        data-subsystem="detection">
+
+        <polygon class="component-symbol"
+            points="391,201 435,179 435,223"/>
+
+        <!-- Hysteresis symbol -->
+
+        <path class="symbol-detail"
+            d="M408 205 H419 L424 197 H414 Z
+               M405 205 H408
+               M424 197 H428"/>
+
+        <text class="component-label"
+            x="413" y="250">
+            Schmitt Trigger
+        </text>
+
+    </g>
+
+
+    <!-- START / STOP LATCH -->
+
+    <g class="diagram-node"
+        data-subsystem="timing">
+
+        <rect x="245" y="177"
+            width="110" height="48" rx="3"/>
+
+        <text x="300" y="205">
+            Start Stop Latch
+        </text>
+
+    </g>
+
+
+    <!-- 17.5 kHz TIMING CLOCK -->
+
+    <g class="diagram-node"
+        data-subsystem="timing">
+
+        <rect x="86" y="329"
+            width="110" height="48" rx="3"/>
+
+        <text x="141" y="357">
+            17.5 kHz Clock
+        </text>
+
+    </g>
+
+
+    <!-- AND GATE -->
+
+    <g class="diagram-node"
+        data-subsystem="timing">
+
+        <path class="component-symbol"
+            d="M289 322
+               H311
+               A22 22 0 0 1 311 366
+               H289 Z"/>
+
+    </g>
+
+
+    <!-- ONES COUNTER -->
+
+    <g class="diagram-node"
+        data-subsystem="display">
+
+        <rect x="405" y="335"
+            width="110" height="48" rx="3"/>
+
+        <text x="460" y="363">
+            BCD Counter (ones)
+        </text>
+
+    </g>
+
+
+    <!-- ONES DECODER -->
+
+    <g class="diagram-node"
+        data-subsystem="display">
+
+        <rect x="550" y="335"
+            width="110" height="48" rx="3"/>
+
+        <text x="605" y="363">
+            BCD Decoder
+        </text>
+
+    </g>
+
+
+    <!-- ONES SEVEN-SEGMENT DISPLAY -->
+
+    <g class="diagram-node"
+        data-subsystem="display">
+
+        <rect x="702" y="315"
+            width="73" height="88" rx="3"/>
+
+        <use href="#seven-segment"
+            class="segment-symbol"
+            transform="translate(708 316) scale(0.88)"/>
+
+        <text class="component-label"
+            x="738" y="424">
+            Ones Digit
+        </text>
+
+    </g>
+
+
+    <!-- TENS COUNTER -->
+
+    <g class="diagram-node"
+        data-subsystem="display">
+
+        <rect x="405" y="473"
+            width="110" height="47" rx="3"/>
+
+        <text x="460" y="500">
+            BCD Counter (tens)
+        </text>
+
+    </g>
+
+
+    <!-- TENS DECODER -->
+
+    <g class="diagram-node"
+        data-subsystem="display">
+
+        <rect x="550" y="472"
+            width="110" height="48" rx="3"/>
+
+        <text x="605" y="500">
+            BCD Decoder
+        </text>
+
+    </g>
+
+
+    <!-- TENS SEVEN-SEGMENT DISPLAY -->
+
+    <g class="diagram-node"
+        data-subsystem="display">
+
+        <rect x="702" y="452"
+            width="73" height="88" rx="3"/>
+
+        <use href="#seven-segment"
+            class="segment-symbol"
+            transform="translate(708 453) scale(0.88)"/>
+
+        <text class="component-label"
+            x="738" y="561">
+            Tens Digit
+        </text>
+
+    </g>
+
+
+    <!-- SIGNAL LABELS -->
+
+    <g class="wire-labels">
+
+        <text x="290" y="151">Start</text>
+
+        <text x="374" y="184">Stop</text>
+
+        <text x="468" y="424">Carry</text>
+
+        <text x="212" y="487">Reset</text>
+
+    </g>
+
+</svg>
+
+                </div>
+
+                <div class="diagram-footer">
+                    Simplified functional representation of the system.
+                </div>
+
+            </div>
+
+            <!-- SUBSYSTEM SELECTOR -->
+
+            <div class="subsystem-tabs"
+                role="group"
+                aria-label="Select subsystem">
+
+                <button class="subsystem-tab active"
+                    data-target="transmission"
+                    aria-pressed="true">
+
+                    <span>01</span>
+                    Transmission
+
+                </button>
+
+                <button class="subsystem-tab"
+                    data-target="detection"
+                    aria-pressed="false">
+
+                    <span>02</span>
+                    Echo Detection
+
+                </button>
+
+                <button class="subsystem-tab"
+                    data-target="timing"
+                    aria-pressed="false">
+
+                    <span>03</span>
+                    Timing &amp; Control
+
+                </button>
+
+                <button class="subsystem-tab"
+                    data-target="display"
+                    aria-pressed="false">
+
+                    <span>04</span>
+                    Distance Display
+
+                </button>
+
+            </div>
+
+            <div class="subsystem-detail" aria-live="polite">
+
+                <div class="subsystem-description">
+
+                    <h3 id="subsystem-title">
+                        Ultrasonic Transmission
+                    </h3>
+
+                    <p id="subsystem-description"></p>
+
+                </div>
+
+                <div class="subsystem-components">
+
+                    <h4>Key Components</h4>
+
+                    <div id="component-list"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PHYSICAL IMPLEMENTATION -->
+
+        <section class="ultrasonic-section" id="implementation">
+
+    <h2>Physical Implementation</h2>
+
+    <p class="ultrasonic-subtitle">
+        Physical implementation of the integrated
+        ultrasonic distance measurement system.
+    </p>
+
+    <div class="implementation-gallery single-image">
+
+        <button class="gallery-item"
+            data-image="../assets/images/ultrasonic/full-circuit.jpg"
+            data-caption="Complete ultrasonic range finder circuit"
+            disabled>
+
+            <div class="gallery-placeholder">
+                <strong>Complete Circuit</strong>
+                <small>Photograph pending</small>
+            </div>
+
+            <div class="gallery-caption">
+                Complete ultrasonic range finder
+                <span>↗</span>
+            </div>
+
+        </button>
+
+    </div>
+
+</section>
+        <!-- TESTING AND RESULTS -->
+
+        <section class="ultrasonic-section" id="results">
+
+    <h2>Testing &amp; Results</h2>
+
+    <p class="ultrasonic-subtitle">
+        Experimental evaluation of the ultrasonic
+        distance measurement system.
+    </p>
+
+    <div class="results-grid">
+
+        <div class="result-card">
+            <h3>Maximum Measurement Range</h3>
+            <strong>105 cm</strong>
+            <p>
+                Maximum distance measured during
+                experimental testing.
+            </p>
+        </div>
+
+        <div class="result-card">
+            <h3>Maximum Measurement Error</h3>
+            <strong>±2 cm</strong>
+            <p>
+                Maximum observed deviation from
+                the reference distance.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+        <!-- KEY TAKEAWAYS -->
+
+        <section class="ultrasonic-section" id="takeaways">
+
+            <h2>Key Takeaways</h2>
+
+            <div class="takeaway-grid">
+
+                <article class="takeaway-card">
+
+                    <span class="takeaway-number">01</span>
+
+                    <h3>Analogue Signal Conditioning</h3>
+
+                    <p>
+                        Amplification and threshold detection are
+                        essential for converting received ultrasonic
+                        signals into usable digital events.
+                    </p>
+
+                </article>
+
+                <article class="takeaway-card">
+
+                    <span class="takeaway-number">02</span>
+
+                    <h3>Digital Timing &amp; Logic</h3>
+
+                    <p>
+                        Clock signals, latches and counters can
+                        translate physical measurement intervals
+                        into numerical information.
+                    </p>
+
+                </article>
+
+                <article class="takeaway-card">
+
+                    <span class="takeaway-number">03</span>
+
+                    <h3>Systems Integration</h3>
+
+                    <p>
+                        Reliable measurement requires coordinated
+                        operation between transmission, detection,
+                        timing and display subsystems.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT FOOTER -->
+
+        <footer class="ultrasonic-footer">
+
+            <div class="orbital-divider" aria-hidden="true">
+                <span></span>
+            </div>
+
+            <a href="/portfolio/#projects"
+                class="project-return-button">
+
+                ← Back to All Projects
+
+            </a>
+
+        </footer>
+
+    </main>
+
+    <!-- IMAGE LIGHTBOX -->
+
+    <dialog id="ultrasonic-lightbox"
+        aria-label="Expanded project photograph">
+
+        <button id="lightbox-close"
+            aria-label="Close photograph">×</button>
+
+        <img id="lightbox-image" alt="">
+
+        <p id="lightbox-caption"></p>
+
+    </dialog>
+
+    <script type="module" src="../js/project-page.js"></script>
+    <script type="module" src="../js/ultrasonic.js"></script>
+
+</body>
+
+</html>
